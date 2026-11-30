@@ -4,7 +4,6 @@ import { getEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import { formatMonthYear, isYouTubeLink, getYouTubeId } from "@/utils/helper";
-import { Badge } from "@/components/ui/badge";
 import { ArrowRight, TriangleAlert } from "lucide-react";
 import { render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
@@ -66,7 +65,7 @@ const hasMobile = (() => {
       <BackLink label="Back to projects" href={backLink} />
 
       <div class="space-y-4 sm:space-y-12">
-        <figure class="aspect-video w-full overflow-hidden rounded-2xl">
+        <figure class="aspect-video w-full overflow-hidden">
           <Image
             src={project.data.img}
             alt={project.data.title}
@@ -80,10 +79,10 @@ const hasMobile = (() => {
           class="grid grid-cols-1 items-start gap-4 sm:gap-16 lg:grid-cols-[1fr_280px]"
         >
           <div>
-            <time class="text-xs tracking-widest uppercase opacity-50"
+            <time class="meta opacity-60"
               >{formatMonthYear(project.data.date, true)}</time
             >
-            <h1 class="mt-2 mb-6 text-4xl font-medium">{project.data.title}</h1>
+            <h1 class="mt-3 mb-6 text-5xl sm:text-6xl">{project.data.title}</h1>
             <p
               class="mb-5 leading-relaxed sm:mb-10"
               set:html={project.data.description}
@@ -91,7 +90,7 @@ const hasMobile = (() => {
 
             {
               hasContent && (
-                <div class="prose prose-neutral prose-h3:text-xl prose-h3:font-semibold prose-h2:text-2xl prose-h2:font-semibold prose-h3:text-clay max-w-none space-y-6 border-t pt-8">
+                <div class="prose prose-neutral prose-headings:font-serif prose-headings:font-normal prose-h3:text-2xl prose-h2:text-3xl max-w-none space-y-6 border-t pt-8">
                   <Content />
                 </div>
               )
@@ -100,19 +99,17 @@ const hasMobile = (() => {
 
           <aside>
             <div class="space-y-4 rounded-xs border-b py-6 sm:px-4">
-              <p class="text-sm tracking-wider uppercase">Technologies</p>
+              <p class="meta opacity-50">Technologies</p>
               <div class="flex flex-wrap gap-2">
                 {
-                  project.data.technologies.map((t: string) => (
-                    <Badge>{t}</Badge>
-                  ))
+                  <p class="meta opacity-80">{project.data.technologies.join(" · ")}</p>
                 }
               </div>
             </div>
             {
               project.data.links && (
                 <div class="space-y-4 rounded-xs border-b py-6 sm:px-4">
-                  <p class="text-sm tracking-wider uppercase">Links</p>
+                  <p class="meta opacity-50">Links</p>
                   <div class="flex flex-col gap-1.5">
                     {project.data.links.map(
                       (link: { label: string; url: string }) => {
@@ -143,7 +140,7 @@ const hasMobile = (() => {
       {
         gallery && gallery.length > 0 && (
           <section class="space-y-4">
-            <h2 class="text-dark/90 text-2xl font-medium sm:text-3xl">
+            <h2 class="text-3xl sm:text-4xl">
               Gallery
             </h2>
             <Gallery images={gallery} hasMobile={hasMobile} client:load />

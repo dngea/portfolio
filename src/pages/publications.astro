@@ -15,11 +15,11 @@ publications.sort((a, b) => {
 
 <Layout title="Publications">
   <MainLayout>
-    <div class="space-y-4 sm:px-4">
-      <h1 class="text-4xl font-bold uppercase">Publications</h1>
+    <div class="space-y-4">
+      <h1 class="text-5xl sm:text-7xl">Publications</h1>
     </div>
 
-    <div class="space-y-12">
+    <div>
       {
         publications.map((publication) => (
           <a
@@ -28,7 +28,7 @@ publications.sort((a, b) => {
           >
             <PublicationCard
               data={publication}
-              className="sm:hover:bg-dark/3 sm:p-4"
+              className=""
             />
           </a>
         ))

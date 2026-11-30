@@ -8,9 +8,9 @@ const { href, label, dark } = Astro.props;
 <a
   href={href}
   class={clsx(
-    " flex w-fit items-center gap-1.5 font-semibold  no-underline! transition duration-100 ease-in",
+    " meta flex w-fit items-center gap-1.5 no-underline! transition duration-100 ease-in",
     dark
-      ? "text-light/80 hover:text-[#f06800] active:text-[#f06800]"
+      ? "text-light/80 hover:text-clay active:text-clay"
       : "text-gray-600 hover:text-clay active:text-clay",
   )}
 >

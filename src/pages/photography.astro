@@ -1,5 +1,4 @@
 ---
-import { Badge } from "@/components/ui/badge";
 import Layout from "../layouts/Layout.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
@@ -21,16 +20,16 @@ photographyProjects.sort((a, b) => {
 <Layout title="Photography">
   <MainLayout>
     <div class="space-y-4">
-      <h1 class="text-4xl font-bold uppercase">Photography</h1>
+      <h1 class="text-5xl sm:text-7xl">Photography</h1>
     </div>
 
     <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {
         photographyProjects.map((project) => (
           <a href={`/photography/${project.id}`} class="no-underline!">
-            <article class="group relative transition duration-200 hover:shadow-sm hover:contrast-105">
+            <article class="group space-y-3">
               <div
-                class={clsx("relative aspect-3/4 overflow-hidden rounded-sm")}
+                class={clsx("relative aspect-3/4 overflow-hidden")}
                 style="container-type:inline-size;"
               >
                 <img
@@ -43,19 +42,13 @@ photographyProjects.sort((a, b) => {
                 />
               </div>
 
-              <div class="absolute bottom-4 left-4 flex flex-col gap-1">
-                <Badge
-                  variant="secondary"
-                  className=" bg-dark! text-light! border-none!  "
-                >
-                  {formatMonthYear(project.data.date)}
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className=" text-sm! bg-dark! text-light! border-none!  "
-                >
+              <div class="flex items-baseline justify-between gap-4">
+                <h2 class="group-hover:text-clay text-2xl transition-colors">
                   {project.data.title}
-                </Badge>
+                </h2>
+                <span class="meta shrink-0 opacity-60">
+                  {formatMonthYear(project.data.date)}
+                </span>
               </div>
             </article>
           </a>

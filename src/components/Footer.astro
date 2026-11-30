@@ -29,7 +29,7 @@ const links = [
 
 const sitemap = [
   { label: "Portfolio", href: "/" },
-  { label: "Stack", href: "/#stack" },
+  { label: "Stack", href: "/about#stack" },
   { label: "Projects", href: "/projects" },
   { label: "Photography", href: "/photography" },
   { label: "Publications", href: "/publications" },
@@ -38,15 +38,15 @@ const sitemap = [
 ---
 
 <footer class="w-full p-4 sm:p-8">
-  <div class="mx-auto w-full max-w-6xl space-y-8 sm:space-y-0">
+  <div class="mx-auto w-full max-w-5xl space-y-8 sm:space-y-0">
     <div class="flex flex-col gap-12 sm:flex-row sm:justify-between">
       <section class="space-y-8">
-        <h3 class="text-2xl underline sm:text-4xl">dngeap@gmail.com</h3>
-        <p class="text-balance">
+        <a href="mailto:dngeap@gmail.com" class="link-u block font-serif text-3xl sm:text-5xl">dngeap@gmail.com</a>
+        <p class="max-w-[48ch] text-balance opacity-70">
           Designed in Figma and built using Astro with TypeScript, React and
           Tailwind CSS. The code is available on <a
             href="https://github.com/dngea/portfolio"
-            class="hover:text-dark hover:bg-cream w-fit transition-all"
+            class="link-u"
             target="_blank">github.com/dngea</a
           >.
         </p>
@@ -55,12 +55,12 @@ const sitemap = [
       <section class="flex gap-8">
         <!-- links -->
         <div class="flex flex-col gap-2">
-          <p class="text-light px-0.5 font-medium uppercase">LINKS</p>
+          <p class="meta text-light/50">Links</p>
           {
             links.map((link) => (
               <a
                 href={link.href}
-                class="hover:text-dark active:bg-cream hover:bg-cream w-fit px-0.5 transition-all hover:no-underline!"
+                class="hover:text-clay w-fit transition-colors"
                 target={link.external ? "_blank" : "_self"}
               >
                 {link.label}
@@ -70,11 +70,11 @@ const sitemap = [
         </div>
         <!-- sitemap -->
         <div class="flex flex-col gap-2">
-          <p class="text-light px-0.5 font-medium uppercase">SITEMAP</p>
+          <p class="meta text-light/50">Sitemap</p>
           {
             sitemap.map((link) => (
               <a
-                class="hover:text-dark hover:bg-cream active:bg-cream w-fit px-0.5 no-underline! transition-all"
+                class="hover:text-clay w-fit no-underline! transition-colors"
                 href={link.href}
               >
                 {link.label}
@@ -87,10 +87,10 @@ const sitemap = [
 
     <!-- Daniel Gea -- 2026 -->
     <section class="flex flex-wrap items-end justify-between gap-2">
-      <span class="text-4xl font-semibold sm:text-5xl md:text-7xl"
+      <span class="font-serif text-5xl sm:text-7xl md:text-9xl"
         >Daniel Gea</span
       >
-      <time>2026</time>
+      <time class="meta opacity-60">© 2026</time>
     </section>
   </div>
 </footer>

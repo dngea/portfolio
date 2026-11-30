@@ -28,8 +28,8 @@ const { pathname } = Astro.url;
 
 <Layout title="Projects">
   <MainLayout>
-    <div class="space-y-4 px-4">
-      <h1 class="text-4xl font-bold uppercase">Projects</h1>
+    <div class="space-y-6">
+      <h1 class="text-5xl sm:text-7xl">Projects</h1>
 
       <div class="flex flex-wrap gap-4">
         {
@@ -44,7 +44,7 @@ const { pathname } = Astro.url;
       </div>
     </div>
 
-    <div class="space-y-12">
+    <div>
       {
         projects.map((project) => {
           return (
@@ -53,7 +53,7 @@ const { pathname } = Astro.url;
               href={`${pathname}/${project.id}`}
               data-category={project.data.collection}
             >
-              <Card data={project} className="sm:hover:bg-dark/3 sm:p-4" />
+              <Card data={project} />
             </a>
           );
         })
@@ -64,12 +64,10 @@ const { pathname } = Astro.url;
 
 <style>
   .active {
-    background-color: var(--color-cream);
-    color: var(--color-dark);
-
     span {
-      outline-color: var(--color-cream) !important;
-      border-color: var(--color-cream) !important;
+      background-color: var(--color-dark);
+      color: var(--color-light);
+      border-color: var(--color-dark) !important;
     }
   }
 

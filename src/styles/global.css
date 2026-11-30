@@ -5,10 +5,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-dark: #232323;
-  --color-light: #f4f8f0;
-  --color-clay: #943900;
-  --color-cream: #faefa2;
+  /* ink on unbleached paper, one accent used sparingly */
+  --color-dark: #141414;
+  --color-light: #ecebe6;
+  --color-accent-ink: #e0401f;
+  /* legacy names kept so older classes resolve to the new palette */
+  --color-clay: var(--color-accent-ink);
+  --color-cream: var(--color-light);
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @theme inline {
@@ -53,7 +60,7 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -126,7 +133,14 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -153,7 +167,7 @@ html {
 }
 
 ::selection {
-  background-color: var(--color-gray-600);
+  background-color: var(--color-accent-ink);
   color: var(--color-light);
 }
 
@@ -187,5 +201,25 @@ a:not(.bg-clay):not(.bg-primary):not(.bg-dark):not(.bg-cream):not(
     bottom: 6px;
     left: -12.5px;
     background-color: var(--color-dark);
+  }
+}
+
+/* Mono metadata label: years, categories, technologies */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.link-u {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    text-decoration-color: var(--color-accent-ink);
   }
 }

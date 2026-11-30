@@ -96,7 +96,7 @@ const Feature = ({
                       <img
                         src={tab.image}
                         alt={tab.title}
-                        className="h-full max-h-80 w-full rounded-md object-cover"
+                        className="h-full max-h-80 w-full object-cover"
                       />
                     </div>
                   </AccordionContent>
@@ -104,7 +104,7 @@ const Feature = ({
               ))}
             </Accordion>
           </div>
-          <div className="bg-muted relative hidden max-h-[450px] w-1/2 overflow-hidden rounded-2xl shadow-xl md:block">
+          <div className="bg-muted relative hidden max-h-[450px] w-1/2 overflow-hidden md:block">
             <div className="relative h-full w-full">
               {features.map((feature) => (
                 <img

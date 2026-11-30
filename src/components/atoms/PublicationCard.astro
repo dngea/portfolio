@@ -18,34 +18,31 @@ const publication = data.data;
 
 <article
   class={clsx(
-    "group flex flex-col gap-6 sm:gap-8 rounded-2xl transition duration-300 ease-in-out sm:flex-row",
+    "group flex flex-col gap-6 sm:gap-8 border-t border-current/20 py-6 sm:py-8 sm:flex-row",
     className,
   )}
 >
   <figure
-    class={`relative w-full shrink-0 rounded-xl overflow-hidden aspect-9/6 transition duration-300 ease-in-out sm:w-68 ${dark ? "border-light" : "border-dark"}`}
+    class={`relative w-full shrink-0 overflow-hidden aspect-9/6 transition duration-300 ease-in-out sm:w-68 ${dark ? "border-light" : "border-dark"}`}
   >
     <Image
       src={publication.img}
       alt=""
       width={500}
       height={500}
-      class="h-full w-full object-cover transition duration-200 ease-in-out group-hover:scale-104"
+      class="h-full w-full object-cover transition duration-200 ease-in-out group-hover:scale-[1.03]"
     />
   </figure>
   <div class="flex w-full flex-col items-start justify-start space-y-1">
-    <h3 class="text-xl font-normal md:text-2xl">{publication.title}</h3>
-    <p class="">
-      Published by
-      <span class={`${dark ? "text-cream" : "text-clay"} `}>
-        {publication.publisher}
-      </span>
+    <h3 class="text-2xl leading-snug md:text-3xl group-hover:text-clay transition-colors">{publication.title}</h3>
+    <p class="opacity-80">
+      Published by {publication.publisher}
     </p>
-    <p class="italic">
+    <p class="meta pt-2 opacity-60">
       {publication.keywords}
     </p>
 
-    <time datetime={publication.date} class="mt-auto">
+    <time datetime={publication.date} class="meta mt-auto pt-3 opacity-60">
       {formatMonthYear(publication.date)}
     </time>
   </div>

@@ -40,7 +40,7 @@ export default function Form() {
   };
 
   return (
-    <div className="bg-light @container space-y-6 overflow-hidden rounded-2xl p-6 shadow-2xl sm:p-8">
+    <div className="bg-light @container space-y-6 overflow-hidden p-6 sm:p-8">
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-8">
         <fieldset className="space-y-8">
           <div className="flex flex-col gap-4 @sm:flex-row">

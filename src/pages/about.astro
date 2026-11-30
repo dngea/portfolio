@@ -10,21 +10,15 @@ import Linkedin from "@/svg/Linkedin.astro";
 import Form from "@/components/Form";
 import Email from "@/components/atoms/Email";
 import { PRESENTATION, LANGUAGES, ABSS, STUDIES } from "@/data/index";
+import Stack from "@/components/Stack.astro";
 ---
 
 <Layout title="About">
   <MainLayout>
-    <!-- Dot grid texture -->
-    <div
-      slot="background"
-      class="pointer-events-none fixed inset-0"
-      style="background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px); background-size: 28px 28px;"
-    >
-    </div>
 
     <section class="grid grid-cols-1 items-center gap-8 sm:grid-cols-2">
       <figure
-        class="max-w-48 justify-self-center overflow-hidden rounded-sm shadow-xl md:max-w-[350px]"
+        class="max-w-48 justify-self-center overflow-hidden md:max-w-[350px]"
       >
         <Image
           src={"/images/about/profile.webp"}
@@ -32,21 +26,19 @@ import { PRESENTATION, LANGUAGES, ABSS, STUDIES } from "@/data/index";
           width={350}
           height={500}
           sizes="350px"
-          class="h-auto w-full rounded-sm object-cover"
+          class="h-auto w-full object-cover grayscale"
         />
       </figure>
 
       <div class="flex flex-col justify-center gap-6">
         <header class="space-y-px">
-          <p class="text-base opacity-70">Hola</p>
-          <h1 class="text-3xl font-semibold">I&apos;m Daniel</h1>
+          <p class="meta opacity-60">Hola</p>
+          <h1 class="text-5xl">I&apos;m Daniel</h1>
         </header>
 
         <div class="flex items-center gap-2 text-sm">
-          <span class="opacity-70">Location</span>
-          <Badge variant={"default"} className="bg-clay text-light">
-            Vienna, Austria
-          </Badge>
+          <span class="meta opacity-60">Based in</span>
+          <span>Vienna, Austria</span>
         </div>
 
         <p class="leading-relaxed">{PRESENTATION}</p>
@@ -64,7 +56,7 @@ import { PRESENTATION, LANGUAGES, ABSS, STUDIES } from "@/data/index";
     </section>
 
     <section class="space-y-8">
-      <h2 class="text-3xl font-bold">Experience</h2>
+      <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">Experience</h2>
       <div class="row">
         <div class="col-6">
           <div class="card mt-5">
@@ -80,15 +72,13 @@ import { PRESENTATION, LANGUAGES, ABSS, STUDIES } from "@/data/index";
                 >
                 </div>
 
-                <h5
-                  class="text-dark bg-cream mb-1 w-fit px-2 font-medium hover:contrast-110"
-                >
-                  <a href="https://www.abss.at/" target="_blank">
+                <h5 class="mb-1 w-fit font-serif text-2xl">
+                  <a href="https://www.abss.at/" target="_blank" class="link-u">
                     abss interactive
                   </a>
                 </h5>
 
-                <h6 class="font-weight-bolder text-dark">
+                <h6 class="meta opacity-60">
                   Frontend Developer
                   <span class="text-dark"
                     >&nbsp;|&nbsp;April 2025 &ndash; Present
@@ -117,8 +107,10 @@ import { PRESENTATION, LANGUAGES, ABSS, STUDIES } from "@/data/index";
       </div>
     </section>
 
+    <Stack />
+
     <section class="space-y-8">
-      <h2 class="text-3xl font-bold">Studies</h2>
+      <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">Studies</h2>
 
       <div class="relative space-y-10 pl-8">
         <!-- línea vertical conectora -->
@@ -166,7 +158,7 @@ import { PRESENTATION, LANGUAGES, ABSS, STUDIES } from "@/data/index";
       <div
         class="mx-auto flex w-full flex-col justify-center gap-8 sm:p-4 md:p-8 lg:w-[80%]"
       >
-        <h2 class="text-3xl font-bold">Get in touch</h2>
+        <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">Get in touch</h2>
 
         <div class="divide-y divide-gray-300 max-sm:px-8">
           <div class="flex items-center gap-3 py-4">
