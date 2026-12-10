@@ -3,19 +3,35 @@ import Nav from "../components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import {
+  getAlternates,
+  getLocale,
+  getUI,
+  LOCALES,
+  LOCALE_TAGS,
+  type Locale,
+} from "@/i18n";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Override the locale read from the URL (the 404 page, after a rewrite). */
+  locale?: Locale;
+  /** False on pages that only exist in English: hides the language switcher. */
+  translated?: boolean;
 }
 
 const {
-  title = "Portfolio",
-  description = "Frontend developer building clean, accessible web applications with a focus on UX.",
+  locale = getLocale(Astro.url),
+  translated = true,
   image = "/images/og-default.webp",
 } = Astro.props;
+const ui = getUI(locale);
+const { title = ui.meta.siteTitle, description = ui.meta.description } =
+  Astro.props;
 
+const alternates = translated ? getAlternates(Astro.url.pathname) : null;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 
@@ -23,13 +39,32 @@ const seoTitle = `${title} | Daniel Gea`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <link rel="canonical" href={canonicalURL} />
+    {
+      alternates &&
+        LOCALES.map((l) => (
+          <link
+            rel="alternate"
+            hreflang={l}
+            href={new URL(alternates[l], Astro.site)}
+          />
+        ))
+    }
+    {
+      alternates && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(alternates.en, Astro.site)}
+        />
+      )
+    }
 
     <meta name="generator" content={Astro.generator} />
 
@@ -38,6 +73,7 @@ const seoTitle = `${title} | Daniel Gea`;
     <meta property="og:title" content={seoTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
+    <meta property="og:locale" content={LOCALE_TAGS[locale].replace("-", "_")} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
@@ -57,8 +93,8 @@ const seoTitle = `${title} | Daniel Gea`;
     <ClientRouter />
   </head>
   <body class="bg-dark text-light min-w-xs space-y-32">
-    <Nav />
+    <Nav locale={locale} alternates={alternates} />
     <slot />
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

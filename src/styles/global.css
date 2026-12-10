@@ -4,19 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  /* ink on unbleached paper, one accent used sparingly */
-  --color-dark: #141414;
-  --color-light: #ecebe6;
-  --color-accent-ink: #e0401f;
-  /* legacy names kept so older classes resolve to the new palette */
-  --color-clay: var(--color-accent-ink);
-  --color-cream: var(--color-light);
-
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Newsreader", ui-serif, Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-}
+@import "./themes/papel-crudo.css";
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -171,10 +159,26 @@ html {
   color: var(--color-light);
 }
 
-a:not(.bg-clay):not(.bg-primary):not(.bg-dark):not(.bg-cream):not(
-    .bg-light
-  ):not(.button):active {
-  @apply underline;
+/*
+ * Links: one hover treatment everywhere. The text keeps its color and gets
+ * an underline in the accent color. Block links (cards, index rows) set
+ * no-underline! on the <a> and put .hover-u on their title instead.
+ */
+@layer base {
+  a,
+  .hover-u {
+    text-decoration-thickness: max(1px, 0.05em);
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-accent-ink);
+  }
+
+  a:hover,
+  a:focus-visible,
+  .group:hover .hover-u,
+  .group:focus-visible .hover-u,
+  a:focus-visible .hover-u {
+    text-decoration-line: underline;
+  }
 }
 
 /* Experience Styles */
@@ -212,7 +216,8 @@ a:not(.bg-clay):not(.bg-primary):not(.bg-dark):not(.bg-cream):not(
   text-transform: uppercase;
 }
 
-.link-u {
+.link-u,
+.prose a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;

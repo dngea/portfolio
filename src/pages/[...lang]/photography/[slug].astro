@@ -1,14 +1,21 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import BackLink from "@/components/atoms/BackLink.astro";
-import { formatMonthYear } from "@/utils/helper";
 import fs from "node:fs";
 import path from "node:path";
 import clsx from "clsx";
 import "photoswipe/style.css";
+import { STANDALONE_PHOTO_PAGES } from "@/data/index";
+import {
+  getUI,
+  localeFromParam,
+  localeParam,
+  localizePath,
+  LOCALES,
+} from "@/i18n";
+import { getLocalizedEntry } from "@/i18n/content";
 
 // small -> 650 width
 // large -> 1245x1879
@@ -16,17 +23,19 @@ import "photoswipe/style.css";
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
-  const EXCLUDED_PROJECTS = ["quien-habla", "cor-coimbra"];
   const rolls = await getCollection("photography");
-  return rolls
-    .filter((roll) => !EXCLUDED_PROJECTS.includes(roll.id))
-    .map((roll) => ({ params: { slug: roll.id } }));
+  return LOCALES.flatMap((locale) =>
+    rolls
+      .filter((roll) => !STANDALONE_PHOTO_PAGES.includes(roll.id))
+      .map((roll) => ({ params: { lang: localeParam(locale), slug: roll.id } })),
+  );
 }) satisfies GetStaticPaths;
 
-const { slug } = Astro.params;
-const roll = await getEntry("photography", slug);
+const locale = localeFromParam(Astro.params.lang)!;
+const ui = getUI(locale);
 
-if (!roll) return Astro.redirect("/404");
+const roll = await getLocalizedEntry("photography", Astro.params.slug, locale);
+if (!roll) return Astro.rewrite("/404");
 
 const rollDir = path.join(
   process.cwd(),
@@ -50,7 +59,7 @@ const images = fs
 <Layout title={roll.data.title}>
   <div class="bg-dark mt-12 min-h-screen px-4 py-16 sm:mt-24 sm:px-8">
     <div class="mx-auto max-w-7xl space-y-10">
-      <BackLink label="Back to photography" href="/photography" dark />
+      <BackLink label={ui.photography.back} href={localizePath("/photography", locale)} dark />
 
       <div class="space-y-2">
         <div class="space-y-1">
@@ -65,7 +74,7 @@ const images = fs
           }
         </div>
         <time class="text-light/50 text-sm tracking-wide uppercase">
-          {formatMonthYear(roll.data.date, true)}
+          {roll.data.date.getFullYear()}
         </time>
       </div>
 

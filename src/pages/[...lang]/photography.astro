@@ -1,0 +1,62 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { STANDALONE_PHOTO_PAGES } from "@/data/index";
+import {
+  formatMonthYear,
+  getUI,
+  localeFromParam,
+  localizePath,
+} from "@/i18n";
+import { getLocalizedCollection } from "@/i18n/content";
+
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return Astro.rewrite("/404");
+const ui = getUI(locale);
+
+const rolls = await getLocalizedCollection("photography", locale);
+rolls.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// Hand-built series pages only exist in English.
+const rollHref = (id: string) =>
+  STANDALONE_PHOTO_PAGES.includes(id)
+    ? `/photography/${id}`
+    : localizePath(`/photography/${id}`, locale);
+---
+
+<Layout title={ui.photography.title}>
+  <MainLayout>
+    <div class="space-y-4">
+      <h1 class="text-5xl sm:text-7xl">{ui.photography.title}</h1>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        rolls.map((roll) => (
+          <a href={rollHref(roll.id)} class="no-underline!">
+            <article class="group space-y-3">
+              <div
+                class="relative aspect-3/4 overflow-hidden"
+                style="container-type:inline-size;"
+              >
+                <img
+                  src={roll.data.img}
+                  class="absolute h-full w-full object-cover transition duration-250 group-hover:scale-105"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="flex items-baseline justify-between gap-4">
+                <h2 class="hover-u text-2xl">{roll.data.title}</h2>
+                <span class="meta shrink-0 opacity-60">
+                  {formatMonthYear(roll.data.date, locale)}
+                </span>
+              </div>
+            </article>
+          </a>
+        ))
+      }
+    </div>
+  </MainLayout>
+</Layout>

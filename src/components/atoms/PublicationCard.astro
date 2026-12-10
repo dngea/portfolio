@@ -1,8 +1,7 @@
 ---
-import { formatMonthYear } from "@/utils/helper";
+import { formatMonthYear, getLocale, getUI } from "@/i18n";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import type { boolean } from "astro:schema";
 import clsx from "clsx";
 
 interface PublicationProps {
@@ -14,6 +13,8 @@ interface PublicationProps {
 const { data, dark = false, className } = Astro.props;
 
 const publication = data.data;
+const locale = getLocale(Astro.url);
+const ui = getUI(locale);
 ---
 
 <article
@@ -34,16 +35,16 @@ const publication = data.data;
     />
   </figure>
   <div class="flex w-full flex-col items-start justify-start space-y-1">
-    <h3 class="text-2xl leading-snug md:text-3xl group-hover:text-clay transition-colors">{publication.title}</h3>
+    <h3 class="hover-u text-2xl leading-snug md:text-3xl">{publication.title}</h3>
     <p class="opacity-80">
-      Published by {publication.publisher}
+      {ui.publications.publishedBy} {publication.publisher}
     </p>
     <p class="meta pt-2 opacity-60">
       {publication.keywords}
     </p>
 
-    <time datetime={publication.date} class="meta mt-auto pt-3 opacity-60">
-      {formatMonthYear(publication.date)}
+    <time datetime={publication.date.toISOString()} class="meta mt-auto pt-3 opacity-60">
+      {formatMonthYear(publication.date, locale)}
     </time>
   </div>
 </article>

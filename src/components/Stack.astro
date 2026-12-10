@@ -1,4 +1,6 @@
 ---
+const { heading = "Stack" } = Astro.props;
+
 const stack = [
   "TypeScript",
   "React",
@@ -20,7 +22,7 @@ const stack = [
 
 <!-- todo: scroll top -margin -->
 <section class="scroll-mt-24 space-y-8" id="stack">
-  <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">Stack</h2>
+  <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">{heading}</h2>
   <ul
     class="grid h-full w-full grid-flow-col grid-rows-7 gap-x-8 gap-y-2 sm:grid-rows-4 sm:gap-2"
   >

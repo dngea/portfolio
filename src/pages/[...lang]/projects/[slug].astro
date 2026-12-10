@@ -1,42 +1,48 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getEntry } from "astro:content";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
-import { formatMonthYear, isYouTubeLink, getYouTubeId } from "@/utils/helper";
+import { isYouTubeLink, getYouTubeId } from "@/utils/helper";
 import { ArrowRight, TriangleAlert } from "lucide-react";
-import { render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 import BackLink from "@/components/atoms/BackLink.astro";
 import ScrollHint from "@/components/atoms/ScrollHint.astro";
 import Gallery from "@/components/atoms/Gallery";
-import { getImage } from "astro:assets";
 import fs from "node:fs";
 import path from "node:path";
+import {
+  getUI,
+  localeFromParam,
+  localeParam,
+  localizeHtml,
+  localizePath,
+  LOCALES,
+} from "@/i18n";
+import { getLocalizedEntry } from "@/i18n/content";
 
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
   const projects = await getCollection("projects");
 
-  return projects.map((p) => ({ params: { slug: p.id } }));
+  return LOCALES.flatMap((locale) =>
+    projects.map((p) => ({ params: { lang: localeParam(locale), slug: p.id } })),
+  );
 }) satisfies GetStaticPaths;
 
-const { slug } = Astro.params;
+const locale = localeFromParam(Astro.params.lang)!;
+const ui = getUI(locale);
 
-const project = await getEntry("projects", slug);
-if (!project) return Astro.redirect("/404");
+const project = await getLocalizedEntry("projects", Astro.params.slug, locale);
+if (!project) return Astro.rewrite("/404");
 
 // markdown
-const { Content } = await render(project);
+const { Content } = await render(project.source);
 
 const hasContent = Boolean(project.body?.trim().length);
 
-const { pathname } = Astro.url;
-if (!pathname) return Astro.redirect("/404");
-
-const backLink = `/${pathname.split("/").filter(Boolean).slice(0, -1)}`;
+const backLink = localizePath("/projects", locale);
 
 const youTubeId =
   project.data.videos?.[0] && isYouTubeLink(project.data.videos[0])
@@ -59,10 +65,10 @@ const hasMobile = (() => {
 })();
 ---
 
-<Layout>
+<Layout title={project.data.title} description={project.data.description.replace(/<[^>]+>/g, "")} image={project.data.img}>
   <MainLayout>
     <div class="mx-auto space-y-8 sm:space-y-16">
-      <BackLink label="Back to projects" href={backLink} />
+      <BackLink label={ui.projects.back} href={backLink} />
 
       <div class="space-y-4 sm:space-y-12">
         <figure class="aspect-video w-full overflow-hidden">
@@ -80,12 +86,12 @@ const hasMobile = (() => {
         >
           <div>
             <time class="meta opacity-60"
-              >{formatMonthYear(project.data.date, true)}</time
+              >{project.data.date.getFullYear()}</time
             >
             <h1 class="mt-3 mb-6 text-5xl sm:text-6xl">{project.data.title}</h1>
             <p
               class="mb-5 leading-relaxed sm:mb-10"
-              set:html={project.data.description}
+              set:html={localizeHtml(project.data.description, locale)}
             />
 
             {
@@ -99,7 +105,7 @@ const hasMobile = (() => {
 
           <aside>
             <div class="space-y-4 rounded-xs border-b py-6 sm:px-4">
-              <p class="meta opacity-50">Technologies</p>
+              <p class="meta opacity-50">{ui.projects.technologies}</p>
               <div class="flex flex-wrap gap-2">
                 {
                   <p class="meta opacity-80">{project.data.technologies.join(" · ")}</p>
@@ -109,7 +115,7 @@ const hasMobile = (() => {
             {
               project.data.links && (
                 <div class="space-y-4 rounded-xs border-b py-6 sm:px-4">
-                  <p class="meta opacity-50">Links</p>
+                  <p class="meta opacity-50">{ui.projects.links}</p>
                   <div class="flex flex-col gap-1.5">
                     {project.data.links.map(
                       (link: { label: string; url: string }) => {
@@ -119,9 +125,9 @@ const hasMobile = (() => {
 
                         return (
                           <a
-                            href={link.url}
+                            href={localizePath(link.url, locale)}
                             target={target}
-                            class="flex items-center gap-0.75 transition hover:underline"
+                            class="flex items-center gap-0.75"
                           >
                             <ArrowRight className="size-4" />
                             {link.label}
@@ -140,9 +146,7 @@ const hasMobile = (() => {
       {
         gallery && gallery.length > 0 && (
           <section class="space-y-4">
-            <h2 class="text-3xl sm:text-4xl">
-              Gallery
-            </h2>
+            <h2 class="text-3xl sm:text-4xl">{ui.projects.gallery}</h2>
             <Gallery images={gallery} hasMobile={hasMobile} client:load />
           </section>
         )
@@ -151,14 +155,14 @@ const hasMobile = (() => {
       {
         project.data.videos && (
           <section class="relative space-y-8 pt-100 pb-50">
-            <ScrollHint className="top-25" />
+            <ScrollHint className="top-25" label={ui.projects.scroll} />
             {project.data.videoCaption && (
               <div class="space-y-1.5">
                 {project.data.warning && (
                   <div class="bg-clay text-light mb-12 flex items-center gap-3 rounded-xs px-3 py-1.5 text-base">
                     <TriangleAlert className="size-5" />
                     <p>
-                      <strong>Warning</strong> Flashing Lights
+                      <strong>{ui.projects.warning}</strong> {ui.projects.flashingLights}
                     </p>
                   </div>
                 )}

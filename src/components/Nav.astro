@@ -1,64 +1,121 @@
 ---
 import clsx from "clsx";
+import {
+  getUI,
+  localizePath,
+  stripLocale,
+  LOCALES,
+  LOCALE_NAMES,
+  type Locale,
+} from "@/i18n";
+
+interface Props {
+  locale: Locale;
+  /** The current page in each locale; null when it only exists in English. */
+  alternates: Record<Locale, string> | null;
+}
+
+const { locale, alternates } = Astro.props;
+const ui = getUI(locale);
 
 const menu = [
-  { id: "projects", label: "Projects", path: "/projects" },
-  { id: "photography", label: "Photography", path: "/photography" },
-  { id: "publications", label: "Publications", path: "/publications" },
-  { id: "about", label: "About", path: "/about" },
+  { label: ui.nav.projects, path: "/projects" },
+  { label: ui.nav.photography, path: "/photography" },
+  { label: ui.nav.publications, path: "/publications" },
+  { label: ui.nav.about, path: "/about" },
 ];
 
-const currentPath = Astro.url.pathname;
+const currentPath = stripLocale(Astro.url.pathname);
 
 function isActivePath(path: string) {
   return currentPath === path || currentPath.startsWith(path + "/");
 }
+
+const otherLocales = LOCALES.filter((l) => l !== locale);
 ---
 
 <header
   id="nav-header"
-  class="bg-light/95 text-dark border-dark/15 fixed inset-x-0 top-0 z-20 border-b backdrop-blur-sm"
+  class="bg-light sm:bg-light/95 text-dark border-dark/15 fixed inset-x-0 top-0 z-20 border-b sm:backdrop-blur-sm"
 >
   <nav
     id="nav"
     class="mx-auto flex max-w-5xl items-baseline justify-between gap-6 px-4 py-4 sm:px-8"
   >
-    <a href="/" class="font-serif text-xl no-underline!">Daniel Gea</a>
-
-    <button
-      id="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="nav-menu"
-      class="meta cursor-pointer sm:hidden"
+    <a href={localizePath("/", locale)} class="font-serif text-xl no-underline!"
+      >Daniel Gea</a
     >
-      Menu
-    </button>
 
-    <ul
-      id="nav-menu"
-      class="nav-menu absolute inset-x-0 top-full flex-col gap-3 px-4 pb-5 sm:static sm:flex sm:flex-row sm:gap-8 sm:p-0"
-    >
+    <div class="flex items-baseline gap-6 sm:gap-12">
       {
-        menu.map((item) => {
-          const isActive = isActivePath(item.path);
-          return (
+        alternates && (
+          <div class="relative">
+            <button
+              id="lang-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label={`${ui.nav.language}: ${LOCALE_NAMES[locale]}`}
+              class="meta decoration-clay cursor-pointer underline-offset-4 hover:underline aria-expanded:underline"
+            >
+              {locale.toUpperCase()}
+            </button>
+
+            <ul
+              id="lang-menu"
+              hidden
+              class="bg-light border-dark/15 absolute top-full right-0 mt-3 w-max border py-1 sm:right-auto sm:left-0"
+            >
+              {otherLocales.map((l) => (
+                <li>
+                  <a
+                    href={alternates[l]}
+                    hreflang={l}
+                    lang={l}
+                    class="group flex items-baseline gap-3 px-4 py-2 no-underline!"
+                  >
+                    <span class="meta w-5 opacity-50">{l.toUpperCase()}</span>
+                    <span class="hover-u">{LOCALE_NAMES[l]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        data-label-open={ui.nav.menu}
+        data-label-close={ui.nav.close}
+        class="meta cursor-pointer sm:hidden"
+      >
+        {ui.nav.menu}
+      </button>
+
+      <ul
+        id="nav-menu"
+        class="nav-menu absolute inset-x-0 top-full flex-col gap-3 px-4 pb-5 sm:static sm:flex sm:flex-row sm:gap-8 sm:p-0"
+      >
+        {
+          menu.map((item) => (
             <li>
               <a
-                href={item.path}
-                aria-current={isActive ? "page" : undefined}
-                class={clsx(
-                  "text-base no-underline! transition-colors hover:text-clay",
-                  isActive && "underline! underline-offset-[0.3em] decoration-1",
-                )}
+                href={localizePath(item.path, locale)}
+                aria-current={isActivePath(item.path) ? "page" : undefined}
+                class={clsx("text-base", isActivePath(item.path) && "underline")}
               >
                 {item.label}
               </a>
             </li>
-          );
-        })
-      }
-    </ul>
+          ))
+        }
+      </ul>
+
+    </div>
   </nav>
 </header>
 
@@ -66,7 +123,7 @@ function isActivePath(path: string) {
   @media (max-width: 639px) {
     .nav-menu {
       display: none;
-      background: color-mix(in srgb, var(--color-light) 95%, transparent);
+      background: var(--color-light);
       border-bottom: 1px solid
         color-mix(in srgb, var(--color-dark) 15%, transparent);
     }
@@ -77,26 +134,50 @@ function isActivePath(path: string) {
 </style>
 
 <script>
-  function initMobileToggle() {
-    const header = document.getElementById("nav-header");
+  function setMenuOpen(open: boolean) {
     const menu = document.getElementById("nav-menu");
     const toggle = document.getElementById("menu-toggle");
-    if (!header || !menu || !toggle) return;
-
-    const setOpen = (open: boolean) => {
-      menu.classList.toggle("open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.textContent = open ? "Close" : "Menu";
-    };
-
-    toggle.addEventListener("click", () =>
-      setOpen(!menu.classList.contains("open")),
-    );
-
-    document.addEventListener("click", (event) => {
-      if (!header.contains(event.target as Node)) setOpen(false);
-    });
+    if (!menu || !toggle) return;
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent =
+      (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? "";
   }
 
-  document.addEventListener("astro:page-load", initMobileToggle);
+  function setLangOpen(open: boolean) {
+    const menu = document.getElementById("lang-menu");
+    const toggle = document.getElementById("lang-toggle");
+    if (!menu || !toggle) return;
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  // Delegated once: the header is replaced on every view transition.
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+
+    if (target.closest("#menu-toggle")) {
+      setLangOpen(false);
+      const menu = document.getElementById("nav-menu");
+      setMenuOpen(!menu?.classList.contains("open"));
+      return;
+    }
+
+    if (target.closest("#lang-toggle")) {
+      setMenuOpen(false);
+      setLangOpen(document.getElementById("lang-menu")?.hidden === true);
+      return;
+    }
+
+    if (!target.closest("#nav-header")) setMenuOpen(false);
+    if (!target.closest("#lang-menu")) setLangOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const langOpen = document.getElementById("lang-menu")?.hidden === false;
+    setLangOpen(false);
+    setMenuOpen(false);
+    if (langOpen) document.getElementById("lang-toggle")?.focus();
+  });
 </script>

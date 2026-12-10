@@ -1,34 +1,46 @@
 ---
 import { getCollection, render } from "astro:content";
-import type { CollectionEntry } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 import { Image } from "astro:assets";
-import { formatMonthYear } from "@/utils/helper";
 import BackLink from "@/components/atoms/BackLink.astro";
+import {
+  getUI,
+  localeFromParam,
+  localeParam,
+  localizePath,
+  LOCALES,
+} from "@/i18n";
+import { getLocalizedEntry } from "@/i18n/content";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
   const publications = await getCollection("publications");
-  return publications.map((publication) => ({
-    params: { slug: publication.id },
-    props: { publication },
-  }));
+  return LOCALES.flatMap((locale) =>
+    publications.map((p) => ({
+      params: { lang: localeParam(locale), slug: p.id },
+    })),
+  );
 }
 
-interface Props {
-  publication: CollectionEntry<"publications">;
-}
+const locale = localeFromParam(Astro.params.lang)!;
+const ui = getUI(locale);
 
-const { publication } = Astro.props;
-const { Content } = await render(publication);
+const publication = await getLocalizedEntry(
+  "publications",
+  Astro.params.slug!,
+  locale,
+);
+if (!publication) return Astro.rewrite("/404");
+
+const { Content } = await render(publication.source);
 ---
 
-<Layout>
+<Layout title={publication.data.title} image={publication.data.img}>
   <MainLayout>
     <div class="mx-auto space-y-12">
-      <BackLink label="Back to publications" href="/publications" />
+      <BackLink label={ui.publications.back} href={localizePath("/publications", locale)} />
 
       <figure class="mb-12 aspect-video w-full overflow-hidden rounded-2xl">
         <Image
@@ -42,13 +54,13 @@ const { Content } = await render(publication);
 
       <div>
         <time class="text-xs tracking-widest uppercase opacity-50">
-          {formatMonthYear(publication.data.date, true)}
+          {publication.data.date.getFullYear()}
         </time>
         <h1 class="mt-2 mb-2 text-4xl font-medium">{publication.data.title}</h1>
         <p class="mb-1 text-base">
-          Published by <a
+          {ui.publications.publishedBy} <a
             href={publication.data.link}
-            class="text-clay transition hover:underline"
+            class="link-u"
             target="_blank">{publication.data.publisher}</a
           >
         </p>
@@ -62,13 +74,3 @@ const { Content } = await render(publication);
   </MainLayout>
 </Layout>
 
-<style>
-  .prose :global(a:hover) {
-    transition: all 200ms;
-    color: var(--color-clay) !important;
-  }
-
-  .prose :global(a) {
-    text-decoration: underline !important;
-  }
-</style>

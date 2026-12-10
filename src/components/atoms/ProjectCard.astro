@@ -1,8 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { CATEGORIES } from "@/pages/projects.astro";
 import clsx from "clsx";
+import { getLocale, getUI } from "@/i18n";
 
 interface Props {
   data: CollectionEntry<"projects">;
@@ -13,7 +13,8 @@ const { data, className } = Astro.props;
 
 const item = data.data;
 
-const category = CATEGORIES.find((c) => c.id === item.collection)?.label;
+const ui = getUI(getLocale(Astro.url));
+const category = ui.categories[item.collection as keyof typeof ui.categories];
 ---
 
 <article
@@ -46,7 +47,7 @@ const category = CATEGORIES.find((c) => c.id === item.collection)?.label;
   <div class="space-y-3 max-sm:col-start-2">
     <div class="flex items-baseline justify-between gap-4">
       <h3
-        class="group-hover:text-clay text-2xl transition-colors md:text-3xl"
+        class="hover-u text-2xl md:text-3xl"
       >
         {item.title}
       </h3>

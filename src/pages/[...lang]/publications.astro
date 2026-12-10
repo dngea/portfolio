@@ -1,0 +1,35 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import PublicationCard from "@/components/atoms/PublicationCard.astro";
+import { getUI, localeFromParam, localizePath } from "@/i18n";
+import { getLocalizedCollection } from "@/i18n/content";
+
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return Astro.rewrite("/404");
+const ui = getUI(locale);
+
+const publications = await getLocalizedCollection("publications", locale);
+publications.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Layout title={ui.publications.title}>
+  <MainLayout>
+    <div class="space-y-4">
+      <h1 class="text-5xl sm:text-7xl">{ui.publications.title}</h1>
+    </div>
+
+    <div>
+      {
+        publications.map((publication) => (
+          <a
+            href={localizePath(`/publications/${publication.id}`, locale)}
+            class="block no-underline!"
+          >
+            <PublicationCard data={publication} />
+          </a>
+        ))
+      }
+    </div>
+  </MainLayout>
+</Layout>

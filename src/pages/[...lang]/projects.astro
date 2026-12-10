@@ -1,0 +1,53 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import Card from "@/components/atoms/ProjectCard.astro";
+import FilterBar from "@/components/atoms/FilterBar.astro";
+import { CATEGORY_IDS } from "@/data/index";
+import { getUI, localeFromParam, localizePath } from "@/i18n";
+import { getLocalizedCollection } from "@/i18n/content";
+
+// TODO añadir debajo de project un pequeño titulo aclaratoriom de cuando son y por qué están
+
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return Astro.rewrite("/404");
+const ui = getUI(locale);
+
+const projects = await getLocalizedCollection("projects", locale);
+projects.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const FILTERS = [
+  { id: "all", label: ui.filters.all },
+  ...CATEGORY_IDS.map((id) => ({ id, label: ui.categories[id] })),
+].map((f) => ({
+  ...f,
+  count:
+    f.id === "all"
+      ? projects.length
+      : projects.filter((p) => p.data.collection === f.id).length,
+}));
+---
+
+<Layout title={ui.projects.title}>
+  <MainLayout>
+    <div class="space-y-6">
+      <h1 class="text-5xl sm:text-7xl">{ui.projects.title}</h1>
+
+      <FilterBar filters={FILTERS} label={ui.filters.label} />
+    </div>
+
+    <div>
+      {
+        projects.map((project) => (
+          <a
+            class="block no-underline!"
+            href={localizePath(`/projects/${project.id}`, locale)}
+            data-filter-type={project.data.collection}
+          >
+            <Card data={project} />
+          </a>
+        ))
+      }
+    </div>
+  </MainLayout>
+</Layout>

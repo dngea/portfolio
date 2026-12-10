@@ -1,4 +1,15 @@
 ---
+import { getUI, localizePath, type Locale } from "@/i18n";
+import { RESUME_HREF } from "@/data/index";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUI(locale);
+const l = (path: string) => localizePath(path, locale);
+
 const links = [
   {
     label: "LinkedIn",
@@ -11,13 +22,12 @@ const links = [
     external: true,
   },
   {
-    label: "Contact",
-    href: "#",
-    id: "contactButton2",
+    label: ui.footer.contact,
+    href: l("/about#contact"),
   },
   {
-    label: "Resume",
-    href: "img/home/Daniel_Gea_Resume.pdf",
+    label: ui.footer.resume,
+    href: RESUME_HREF,
     download: "Daniel_Gea_Resume.pdf",
   },
   {
@@ -28,12 +38,12 @@ const links = [
 ];
 
 const sitemap = [
-  { label: "Portfolio", href: "/" },
-  { label: "Stack", href: "/about#stack" },
-  { label: "Projects", href: "/projects" },
-  { label: "Photography", href: "/photography" },
-  { label: "Publications", href: "/publications" },
-  { label: "About", href: "/about" },
+  { label: ui.footer.portfolio, href: l("/") },
+  { label: ui.footer.stack, href: l("/about#stack") },
+  { label: ui.nav.projects, href: l("/projects") },
+  { label: ui.nav.photography, href: l("/photography") },
+  { label: ui.nav.publications, href: l("/publications") },
+  { label: ui.nav.about, href: l("/about") },
 ];
 ---
 
@@ -41,27 +51,30 @@ const sitemap = [
   <div class="mx-auto w-full max-w-5xl space-y-8 sm:space-y-0">
     <div class="flex flex-col gap-12 sm:flex-row sm:justify-between">
       <section class="space-y-8">
-        <a href="mailto:dngeap@gmail.com" class="link-u block font-serif text-3xl sm:text-5xl">dngeap@gmail.com</a>
+        <a
+          href="mailto:dngeap@gmail.com"
+          class="link-u block font-serif text-3xl sm:text-5xl"
+          >dngeap@gmail.com</a
+        >
         <p class="max-w-[48ch] text-balance opacity-70">
-          Designed in Figma and built using Astro with TypeScript, React and
-          Tailwind CSS. The code is available on <a
-            href="https://github.com/dngea/portfolio"
-            class="link-u"
-            target="_blank">github.com/dngea</a
-          >.
+          {ui.footer.colophonBefore}
+          <a href="https://github.com/dngea/portfolio" class="link-u" target="_blank"
+            >github.com/dngea</a
+          >{ui.footer.colophonAfter}
         </p>
       </section>
 
       <section class="flex gap-8">
         <!-- links -->
         <div class="flex flex-col gap-2">
-          <p class="meta text-light/50">Links</p>
+          <p class="meta text-light/50">{ui.footer.links}</p>
           {
             links.map((link) => (
               <a
                 href={link.href}
-                class="hover:text-clay w-fit transition-colors"
+                class="w-fit"
                 target={link.external ? "_blank" : "_self"}
+                download={link.download}
               >
                 {link.label}
               </a>
@@ -70,13 +83,10 @@ const sitemap = [
         </div>
         <!-- sitemap -->
         <div class="flex flex-col gap-2">
-          <p class="meta text-light/50">Sitemap</p>
+          <p class="meta text-light/50">{ui.footer.sitemap}</p>
           {
             sitemap.map((link) => (
-              <a
-                class="hover:text-clay w-fit no-underline! transition-colors"
-                href={link.href}
-              >
+              <a class="w-fit" href={link.href}>
                 {link.label}
               </a>
             ))
@@ -87,9 +97,7 @@ const sitemap = [
 
     <!-- Daniel Gea -- 2026 -->
     <section class="flex flex-wrap items-end justify-between gap-2">
-      <span class="font-serif text-5xl sm:text-7xl md:text-9xl"
-        >Daniel Gea</span
-      >
+      <span class="font-serif text-5xl sm:text-7xl md:text-9xl">Daniel Gea</span>
       <time class="meta opacity-60">© 2026</time>
     </section>
   </div>

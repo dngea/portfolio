@@ -1,0 +1,183 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Image } from "astro:assets";
+import FilterBar from "@/components/atoms/FilterBar.astro";
+import { CATEGORY_IDS } from "@/data/index";
+import { getUI, localeFromParam, localizePath, LOCALE_NAMES, type Locale } from "@/i18n";
+import { getLocalizedCollection } from "@/i18n/content";
+
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return Astro.rewrite("/404");
+const ui = getUI(locale);
+
+type Entry = {
+  date: Date;
+  title: string;
+  type: string;
+  typeLabel: string;
+  detail: string;
+  href: string;
+  img: string;
+};
+
+const [projects, publications] = await Promise.all([
+  getLocalizedCollection("projects", locale),
+  getLocalizedCollection("publications", locale),
+]);
+
+const categoryLabel = (id: string) =>
+  ui.categories[id as keyof typeof ui.categories] ?? id;
+
+const entries: Entry[] = [
+  ...projects.map((p) => ({
+    date: p.data.date,
+    title: p.data.title,
+    type: p.data.collection,
+    typeLabel: categoryLabel(p.data.collection),
+    detail: p.data.technologies.join(" · "),
+    href: localizePath(`/projects/${p.id}`, locale),
+    img: p.data.img,
+  })),
+  ...publications.map((p) => ({
+    date: p.data.date,
+    title: p.data.title,
+    type: "publication",
+    typeLabel: ui.categories.publication,
+    detail: p.data.publisher,
+    href: localizePath(`/publications/${p.id}`, locale),
+    img: p.data.img,
+  })),
+].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const FILTERS = [
+  { id: "all", label: ui.filters.all },
+  ...CATEGORY_IDS.map((id) => ({ id, label: categoryLabel(id) })),
+  { id: "publication", label: ui.filters.publications },
+].map((f) => ({
+  ...f,
+  count:
+    f.id === "all"
+      ? entries.length
+      : entries.filter((e) => e.type === f.id).length,
+}));
+
+const FACTS = ui.home.facts as [string, string][];
+
+// Same order as ui.home.facts: work, education, interests.
+const FACT_LINKS = ["/about#experience", "/about#education", "/about#origin"];
+
+// Spoken languages, which double as the site's language switcher.
+const LANGUAGES: Locale[] = ["en", "de", "es", "pt"];
+---
+
+<Layout>
+  <main class="bg-light text-dark px-4 pt-32 pb-24 sm:px-8 sm:pt-40">
+    <div class="mx-auto max-w-5xl space-y-20 sm:space-y-28">
+      <!-- Colophon -->
+      <section class="space-y-10">
+        <div class="space-y-4">
+          <h1 class="text-6xl leading-none sm:text-8xl">Daniel Gea</h1>
+          <p class="meta opacity-50">{ui.home.keywords.join(" · ")}</p>
+        </div>
+
+        <dl class="border-dark/20 border-t">
+          {
+            FACTS.map(([term, value], i) => (
+              <div class="relative grid gap-x-8 sm:grid-cols-[7rem_1fr]">
+                <dt class="meta pt-3 opacity-50 sm:border-dark/20 sm:border-b sm:pb-3">
+                  {term}
+                </dt>
+                <dd class="border-dark/20 border-b pb-3 sm:pt-3">
+                  {/* The ::after stretches the link over the whole row */}
+                  <a
+                    href={localizePath(FACT_LINKS[i], locale)}
+                    class="after:absolute after:inset-0"
+                  >
+                    {value}
+                  </a>
+                </dd>
+              </div>
+            ))
+          }
+          <div class="grid gap-x-8 sm:grid-cols-[7rem_1fr]">
+          <dt class="meta pt-3 opacity-50 sm:border-dark/20 sm:border-b sm:pb-3">
+            {ui.home.languagesLabel}
+          </dt>
+          <dd class="border-dark/20 border-b pb-3 sm:pt-3">
+            {
+              LANGUAGES.map((l, i) => (
+                <>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <a
+                    href={localizePath("/", l)}
+                    hreflang={l}
+                    lang={l}
+                    title={LOCALE_NAMES[l]}
+                    aria-current={l === locale ? "page" : undefined}
+                    class:list={[l === locale && "underline"]}
+                  >
+                    {l.toUpperCase()}
+                  </a>
+                </>
+              ))
+            }
+          </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Projects -->
+      <section class="space-y-6" aria-labelledby="projects-title">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="projects-title" class="text-4xl sm:text-5xl">{ui.home.projectsHeading}</h2>
+          <FilterBar filters={FILTERS} label={ui.filters.label} />
+        </div>
+
+        <ol class="border-dark border-t" role="list">
+          {
+            entries.map((e) => (
+              <li data-filter-type={e.type} class="border-dark/20 border-b">
+                <a
+                  href={e.href}
+                  class="group grid grid-cols-[3.25rem_1fr_5rem] items-center gap-x-4 py-3 no-underline! sm:grid-cols-[4rem_1fr_10rem_7rem] sm:gap-x-8"
+                >
+                  <time
+                    datetime={e.date.toISOString()}
+                    class="meta self-start pt-1.5 opacity-50"
+                  >
+                    {e.date.getFullYear()}
+                  </time>
+
+                  <div class="min-w-0">
+                    <h3 class="hover-u text-xl leading-snug sm:text-2xl">
+                      {e.title}
+                    </h3>
+                    {e.detail && (
+                      <p class="meta mt-1 opacity-50 max-sm:hidden">{e.detail}</p>
+                    )}
+                    <p class="meta mt-1 opacity-50 sm:hidden">{e.typeLabel}</p>
+                  </div>
+
+                  <span class="meta opacity-60 max-sm:hidden">
+                    {e.typeLabel}
+                  </span>
+
+                  <figure class="aspect-4/3 overflow-hidden">
+                    <Image
+                      src={e.img}
+                      alt=""
+                      width={280}
+                      height={210}
+                      class="h-full w-full object-cover transition duration-500 sm:group-hover:scale-[1.03]"
+                    />
+                  </figure>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </main>
+</Layout>
+

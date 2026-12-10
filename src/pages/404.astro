@@ -1,0 +1,22 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getLocale, getUI, localizePath } from "@/i18n";
+
+// Unknown URLs are rewritten here, so read the locale from the original path.
+const locale = getLocale(Astro.originPathname ?? Astro.url.pathname);
+const ui = getUI(locale);
+
+Astro.response.status = 404;
+---
+
+<Layout title={ui.notFound.title} locale={locale} translated={false}>
+  <MainLayout>
+    <div class="space-y-6">
+      <p class="meta opacity-60">404</p>
+      <h1 class="text-5xl sm:text-7xl">{ui.notFound.title}</h1>
+      <p>{ui.notFound.text}</p>
+      <a href={localizePath("/", locale)} class="link-u">{ui.notFound.back}</a>
+    </div>
+  </MainLayout>
+</Layout>

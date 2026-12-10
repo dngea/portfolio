@@ -1,10 +1,24 @@
-import { email } from "astro:schema";
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "./ui/button";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-export default function Form() {
+// Dark rule like the rest of the site; the accent only marks the focused field
+const fieldClass =
+  "border-dark mt-1.5 h-8 border-b px-1 outline-none transition-[border-color,box-shadow] focus:border-clay focus:shadow-[0_1px_0_0_var(--color-accent-ink)]";
+
+export interface FormLabels {
+  name: string;
+  surname: string;
+  company: string;
+  email: string;
+  message: string;
+  send: string;
+  success: string;
+  error: string;
+}
+
+export default function Form({ labels }: { labels: FormLabels }) {
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -46,13 +60,13 @@ export default function Form() {
           <div className="flex flex-col gap-4 @sm:flex-row">
             <div className="flex w-full flex-col">
               <label
-                className="text-dark text-sm font-semibold capitalize"
+                className="text-dark text-sm font-semibold"
                 htmlFor="name"
               >
-                name
+                {labels.name}
               </label>
               <input
-                className="border-clay mt-1.5 h-8 border-b-2 px-1"
+                className={fieldClass}
                 type="text"
                 name="name"
                 id="name"
@@ -60,62 +74,62 @@ export default function Form() {
             </div>
             <div className="flex w-full flex-col">
               <label
-                className="text-dark text-sm font-semibold capitalize"
+                className="text-dark text-sm font-semibold"
                 htmlFor="surname"
               >
-                surname
+                {labels.surname}
               </label>
               <input
                 type="text"
                 name="surname"
                 id="surname"
-                className="border-clay mt-1.5 h-8 border-b-2 px-1"
+                className={fieldClass}
               />
             </div>
           </div>
           <div className="flex flex-col">
             <label
-              className="text-dark text-sm font-semibold capitalize"
+              className="text-dark text-sm font-semibold"
               htmlFor="companyName"
             >
-              Company Name
+              {labels.company}
             </label>
             <input
               name="companyName"
               id="companyName"
               type="text"
-              className="border-clay mt-1.5 h-8 border-b-2 px-1"
+              className={fieldClass}
             />
           </div>
         </fieldset>
 
         <fieldset className="flex flex-col">
           <label
-            className="text-dark text-sm font-semibold capitalize"
+            className="text-dark text-sm font-semibold"
             htmlFor="email"
           >
-            Email
+            {labels.email}
           </label>
           <input
             type="email"
             name="email"
             id="email"
-            className="border-clay mt-1.5 h-8 border-b-2 px-1"
+            className={fieldClass}
           />
         </fieldset>
 
         <fieldset className="flex flex-col">
           <label
-            className="text-dark text-sm font-semibold capitalize"
+            className="text-dark text-sm font-semibold"
             htmlFor="message"
           >
-            Message
+            {labels.message}
           </label>
           <textarea
             rows={3}
             name="message"
             id="message"
-            className="border-clay mt-1.5 h-8 border-b-2 px-1"
+            className={fieldClass}
           ></textarea>
         </fieldset>
 
@@ -130,7 +144,7 @@ export default function Form() {
         />
 
         <Button type="submit" size={"lg"} className="ml-auto">
-          Send
+          {labels.send}
         </Button>
       </form>
 
@@ -139,14 +153,13 @@ export default function Form() {
           className="w-fit rounded-xs bg-green-100 px-3 py-1.5 text-green-900"
           aria-live="polite"
         >
-          Email sent! Thanks for contacting.
+          {labels.success}
         </div>
       )}
 
       {status === "error" && (
         <div className="w-fit rounded-xs bg-red-50 px-3 py-1.5 text-red-900">
-          Something went wrong. Please try again, or reach out directly at
-          dngeap@gmail.com.
+          {labels.error}
         </div>
       )}
     </div>

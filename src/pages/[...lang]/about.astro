@@ -1,51 +1,69 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Layout from "../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import FeatureExample from "@/components/Feature";
+import Feature from "@/components/Feature";
 import { Inbox } from "lucide-react";
 import Linkedin from "@/svg/Linkedin.astro";
 import Form from "@/components/Form";
 import Email from "@/components/atoms/Email";
-import { PRESENTATION, LANGUAGES, ABSS, STUDIES } from "@/data/index";
+import { RESUME_HREF, STUDIES } from "@/data/index";
 import Stack from "@/components/Stack.astro";
+import { getUI, localeFromParam, localizeHtml } from "@/i18n";
+
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return Astro.rewrite("/404");
+const ui = getUI(locale);
+const about = ui.about;
+
+const studies = STUDIES.map((study, i) => ({ ...study, ...about.studies[i] }));
+const origin = about.origin.map((item) => ({
+  ...item,
+  description: localizeHtml(item.description, locale),
+}));
 ---
 
-<Layout title="About">
+<Layout title={about.title}>
   <MainLayout>
 
     <section class="grid grid-cols-1 items-center gap-8 sm:grid-cols-2">
+      <!-- Fixed ratio so the photo reserves its height before it loads; otherwise
+           the page grows afterwards and #experience links land too low -->
       <figure
-        class="max-w-48 justify-self-center overflow-hidden md:max-w-[350px]"
+        class="aspect-[7/10] w-full max-w-44 justify-self-center overflow-hidden md:max-w-[280px]"
       >
         <Image
           src={"/images/about/profile.webp"}
-          alt="Profile picture of Daniel"
-          width={350}
-          height={500}
-          sizes="350px"
-          class="h-auto w-full object-cover grayscale"
+          alt={about.profileAlt}
+          width={280}
+          height={400}
+          widths={[176, 280, 352, 560, 840]}
+          sizes="(min-width: 768px) 280px, 176px"
+          quality={85}
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full object-cover"
         />
       </figure>
 
       <div class="flex flex-col justify-center gap-6">
         <header class="space-y-px">
-          <p class="meta opacity-60">Hola</p>
-          <h1 class="text-5xl">I&apos;m Daniel</h1>
+          <p class="meta opacity-60">{about.greeting}</p>
+          <h1 class="text-5xl">{about.intro}</h1>
         </header>
 
         <div class="flex items-center gap-2 text-sm">
-          <span class="meta opacity-60">Based in</span>
-          <span>Vienna, Austria</span>
+          <span class="meta translate-y-px opacity-60">{about.basedIn}</span>
+          <span>{about.location}</span>
         </div>
 
-        <p class="leading-relaxed">{PRESENTATION}</p>
+        <p class="leading-relaxed">{about.presentation}</p>
 
         <div class="flex flex-wrap items-center gap-2">
           {
-            LANGUAGES.map((lang) => (
+            about.languages.map((lang) => (
               <Badge className="capitalize" key={lang}>
                 {lang}
               </Badge>
@@ -55,8 +73,8 @@ import Stack from "@/components/Stack.astro";
       </div>
     </section>
 
-    <section class="space-y-8">
-      <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">Experience</h2>
+    <section class="scroll-mt-24 space-y-8" id="experience">
+      <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">{about.experience}</h2>
       <div class="row">
         <div class="col-6">
           <div class="card mt-5">
@@ -79,22 +97,20 @@ import Stack from "@/components/Stack.astro";
                 </h5>
 
                 <h6 class="meta opacity-60">
-                  Frontend Developer
-                  <span class="text-dark"
-                    >&nbsp;|&nbsp;April 2025 &ndash; Present
-                  </span>
+                  {about.role}
+                  <span class="text-dark">&nbsp;|&nbsp;{about.period}</span>
                 </h6>
 
                 <div class="space-y-2">
                   <p class="text-dark">
-                    {ABSS.roleSummary}
+                    {about.roleSummary}
                   </p>
 
                   <ul
                     class="marker:text-dark/80 text-dark/95 list-disc space-y-1.5 pl-5"
                   >
                     {
-                      ABSS.highlights.map((line) => (
+                      about.highlights.map((line) => (
                         <li class="text-[15px] leading-relaxed">{line}</li>
                       ))
                     }
@@ -107,10 +123,10 @@ import Stack from "@/components/Stack.astro";
       </div>
     </section>
 
-    <Stack />
+    <Stack heading={about.stack} />
 
-    <section class="space-y-8">
-      <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">Studies</h2>
+    <section class="scroll-mt-24 space-y-8" id="education">
+      <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">{about.education}</h2>
 
       <div class="relative space-y-10 pl-8">
         <!-- línea vertical conectora -->
@@ -118,7 +134,7 @@ import Stack from "@/components/Stack.astro";
         </div>
 
         {
-          STUDIES.map((study) => (
+          studies.map((study) => (
             <div class="group relative">
               <span class="bg-clay absolute top-1 -left-[31px] size-[10px] rounded-full transition-transform group-hover:scale-135 group-hover:contrast-125" />
 
@@ -128,7 +144,11 @@ import Stack from "@/components/Stack.astro";
                 </span>
 
                 <div class="space-y-1">
-                  <p class="leading-snug font-medium" set:html={study.study} />
+                  <p class="leading-snug font-medium">
+                    <a href={study.link} target="_blank">
+                      [{study.degree}] <strong>{study.name}</strong> · {study.school}
+                    </a>
+                  </p>
                   <p class="text-sm italic opacity-70">
                     {study.highlights.join(" · ")}
                   </p>
@@ -141,31 +161,31 @@ import Stack from "@/components/Stack.astro";
 
       <div class="flex justify-end px-4 pt-2">
         <a
-          href="/downloads/daniel_gea_resume.pdf"
+          href={RESUME_HREF}
           download="Daniel_Gea_Resume"
           class={buttonVariants()}
         >
-          Download Resume
+          {about.downloadResume}
         </a>
       </div>
     </section>
 
-    <section>
-      <FeatureExample client:visible />
+    <section class="scroll-mt-24" id="origin">
+      <Feature heading={about.originHeading} items={origin} client:visible />
     </section>
 
     <section class="grid w-full gap-8 md:grid-cols-2" id="contact">
       <div
         class="mx-auto flex w-full flex-col justify-center gap-8 sm:p-4 md:p-8 lg:w-[80%]"
       >
-        <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">Get in touch</h2>
+        <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">{about.contactHeading}</h2>
 
         <div class="divide-y divide-gray-300 max-sm:px-8">
           <div class="flex items-center gap-3 py-4">
             <div class="flex w-8 justify-center">
               <Inbox className="size-7" />
             </div>
-            <Email email="dngeap@gmail.com" client:idle />
+            <Email email="dngeap@gmail.com" labels={ui.email} client:idle />
           </div>
 
           <div class="flex items-center gap-3 py-4">
@@ -174,7 +194,6 @@ import Stack from "@/components/Stack.astro";
             </div>
             <a
               href="https://www.linkedin.com/in/dngea/"
-              class="hover:underline"
               target="_blank"
             >
               Daniel Gea Palenzuela
@@ -184,7 +203,7 @@ import Stack from "@/components/Stack.astro";
       </div>
 
       <div>
-        <Form client:load />
+        <Form labels={ui.form} client:load />
       </div>
     </section>
   </MainLayout>
