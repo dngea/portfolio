@@ -1,7 +1,8 @@
 {
   "meta": {
     "siteTitle": "Portfolio",
-    "description": "Frontend developer building clean, accessible web applications with a focus on UX."
+    "homeTitle": "Daniel Gea · Software Engineer (Frontend, Accessibility, UX)",
+    "description": "Software engineer in Vienna building accessible, user-centred web products with React, Next.js and TypeScript. Background in UX and human-computer interaction."
   },
   "nav": {
     "menu": "Menu",
@@ -25,7 +26,8 @@
   },
   "home": {
     "keywords": [
-      "Full-stack developer",
+      "Software engineer",
+      "Frontend & product",
       "Accessibility",
       "UX"
     ],
@@ -40,7 +42,7 @@
       ],
       [
         "Interests",
-        "Sonification research, creative coding, film photography"
+        "Backend development, sonification research, creative coding, film photography"
       ]
     ],
     "languagesLabel": "Languages",

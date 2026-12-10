@@ -14,6 +14,8 @@ import {
 
 interface Props {
   title?: string;
+  /** Replaces the whole "<title> | Daniel Gea" pattern (the home page). */
+  fullTitle?: string;
   description?: string;
   image?: string;
   /** Override the locale read from the URL (the 404 page, after a rewrite). */
@@ -35,7 +37,7 @@ const alternates = translated ? getAlternates(Astro.url.pathname) : null;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 
-const seoTitle = `${title} | Daniel Gea`;
+const seoTitle = Astro.props.fullTitle ?? `${title} | Daniel Gea`;
 ---
 
 <!doctype html>
@@ -45,6 +47,7 @@ const seoTitle = `${title} | Daniel Gea`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     {
       alternates &&

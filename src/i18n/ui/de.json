@@ -1,7 +1,8 @@
 {
   "meta": {
     "siteTitle": "Portfolio",
-    "description": "Frontend-Entwickler für klare, barrierefreie Webanwendungen mit Fokus auf UX."
+    "homeTitle": "Daniel Gea · Software Engineer (Frontend, Barrierefreiheit, UX)",
+    "description": "Software Engineer in Wien. Ich entwickle barrierefreie, nutzerzentrierte Webprodukte mit React, Next.js und TypeScript. Hintergrund in UX und HCI."
   },
   "nav": {
     "menu": "Menü",
@@ -25,7 +26,8 @@
   },
   "home": {
     "keywords": [
-      "Full-Stack-Entwickler",
+      "Software Engineer",
+      "Frontend & Produkt",
       "Barrierefreiheit",
       "UX"
     ],
@@ -40,7 +42,7 @@
       ],
       [
         "Interessen",
-        "Sonifikationsforschung, Creative Coding, analoge Fotografie"
+        "Backend-Entwicklung, Sonifikationsforschung, Creative Coding, analoge Fotografie"
       ]
     ],
     "languagesLabel": "Sprachen",
