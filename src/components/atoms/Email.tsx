@@ -3,7 +3,19 @@ import { Clipboard, ClipboardCheck, type LucideIcon } from "lucide-react";
 
 // TODO on mobile, on click copy email
 
-export default function Email({ email }: { email: string }) {
+interface Labels {
+  copy: string;
+  copied: string;
+  copiedAnnouncement: string;
+}
+
+export default function Email({
+  email,
+  labels,
+}: {
+  email: string;
+  labels: Labels;
+}) {
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [icon, setIcon] = useState<LucideIcon>(Clipboard);
   const tooltipId = useId();
@@ -26,7 +38,7 @@ export default function Email({ email }: { email: string }) {
   };
 
   const IconComponent = icon;
-  const label = isCopied ? "Copied" : "Copy email";
+  const label = isCopied ? labels.copied : labels.copy;
 
   return (
     <button
@@ -37,7 +49,7 @@ export default function Email({ email }: { email: string }) {
       className="group relative cursor-pointer"
       aria-describedby={tooltipId}
     >
-      <span>{email}</span>
+      <span className="hover-u">{email}</span>
       <span
         id={tooltipId}
         role="tooltip"
@@ -50,7 +62,7 @@ export default function Email({ email }: { email: string }) {
       </span>
       {/* screen readers */}
       <span className="sr-only" role="status" aria-live="polite">
-        {isCopied ? "Email copied to clipboard" : ""}
+        {isCopied ? labels.copiedAnnouncement : ""}
       </span>
     </button>
   );

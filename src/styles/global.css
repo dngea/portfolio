@@ -4,12 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-dark: #232323;
-  --color-light: #f4f8f0;
-  --color-clay: #943900;
-  --color-cream: #faefa2;
-}
+@import "./themes/papel-crudo.css";
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -53,7 +48,7 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -126,7 +121,14 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -153,14 +155,30 @@ html {
 }
 
 ::selection {
-  background-color: var(--color-gray-600);
+  background-color: var(--color-accent-ink);
   color: var(--color-light);
 }
 
-a:not(.bg-clay):not(.bg-primary):not(.bg-dark):not(.bg-cream):not(
-    .bg-light
-  ):not(.button):active {
-  @apply underline;
+/*
+ * Links: one hover treatment everywhere. The text keeps its color and gets
+ * an underline in the accent color. Block links (cards, index rows) set
+ * no-underline! on the <a> and put .hover-u on their title instead.
+ */
+@layer base {
+  a,
+  .hover-u {
+    text-decoration-thickness: max(1px, 0.05em);
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-accent-ink);
+  }
+
+  a:hover,
+  a:focus-visible,
+  .group:hover .hover-u,
+  .group:focus-visible .hover-u,
+  a:focus-visible .hover-u {
+    text-decoration-line: underline;
+  }
 }
 
 /* Experience Styles */
@@ -187,5 +205,26 @@ a:not(.bg-clay):not(.bg-primary):not(.bg-dark):not(.bg-cream):not(
     bottom: 6px;
     left: -12.5px;
     background-color: var(--color-dark);
+  }
+}
+
+/* Mono metadata label: years, categories, technologies */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.link-u,
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    text-decoration-color: var(--color-accent-ink);
   }
 }

@@ -1,4 +1,6 @@
 ---
+const { heading = "Stack" } = Astro.props;
+
 const stack = [
   "TypeScript",
   "React",
@@ -19,11 +21,11 @@ const stack = [
 ---
 
 <!-- todo: scroll top -margin -->
-<section class="mx-auto max-w-5xl scroll-mt-50 space-y-8" id="stack">
-  <h2 class="text-light text-3xl font-bold">Stack</h2>
+<section class="scroll-mt-24 space-y-8" id="stack">
+  <h2 class="border-dark/20 border-b pb-4 text-4xl sm:text-5xl">{heading}</h2>
   <ul
     class="grid h-full w-full grid-flow-col grid-rows-7 gap-x-8 gap-y-2 sm:grid-rows-4 sm:gap-2"
   >
-    {stack.map((i) => <li class="text-light w-fit whitespace-nowrap">{i}</li>)}
+    {stack.map((i) => <li class="w-fit font-mono text-sm whitespace-nowrap">{i}</li>)}
   </ul>
 </section>

@@ -1,325 +1,183 @@
 ---
 import clsx from "clsx";
-import { Menu, NotebookPen, X } from "lucide-react";
+import {
+  getUI,
+  localizePath,
+  stripLocale,
+  LOCALES,
+  LOCALE_NAMES,
+  type Locale,
+} from "@/i18n";
+
+interface Props {
+  locale: Locale;
+  /** The current page in each locale; null when it only exists in English. */
+  alternates: Record<Locale, string> | null;
+}
+
+const { locale, alternates } = Astro.props;
+const ui = getUI(locale);
 
 const menu = [
-  {
-    id: "portfolio",
-    label: "Portfolio",
-    path: "/",
-  },
-  {
-    id: "projects",
-    label: "Projects",
-    path: "/projects",
-  },
-  {
-    id: "photography",
-    label: "Photography",
-    path: "/photography",
-  },
-  {
-    id: "publications",
-    label: "Publications",
-    path: "/publications",
-  },
-  {
-    id: "about",
-    label: "About",
-    path: "/about",
-  },
+  { label: ui.nav.projects, path: "/projects" },
+  { label: ui.nav.photography, path: "/photography" },
+  { label: ui.nav.publications, path: "/publications" },
+  { label: ui.nav.about, path: "/about" },
 ];
 
-const currentPath = Astro.url.pathname;
-console.log("currentPath >>", currentPath);
+const currentPath = stripLocale(Astro.url.pathname);
 
 function isActivePath(path: string) {
   return currentPath === path || currentPath.startsWith(path + "/");
 }
+
+const otherLocales = LOCALES.filter((l) => l !== locale);
 ---
 
 <header
   id="nav-header"
-  class="bg-light/90 fixed top-5 right-4 z-20 max-w-[calc(100vw-1.5rem)] rounded-full px-2 py-2 shadow-xl backdrop-blur-sm sm:top-8 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 sm:px-4"
+  class="bg-light sm:bg-light/95 text-dark border-dark/15 fixed inset-x-0 top-0 z-20 border-b sm:backdrop-blur-sm"
 >
-  <nav id="nav">
-    <!-- mobile bar -->
-    <div class="flex items-center justify-between gap-4 py-1 sm:hidden">
-      <a
-        href="/"
-        class={clsx(
-          "px-3 text-base font-semibold flex items-center gap-1.5 active:text-clay transition no-underline!",
-          currentPath === "/" ? "text-clay" : "text-dark",
-        )}
-      >
-        <NotebookPen className="size-[15px] shrink-0" />
-        <span>Portfolio</span>
-      </a>
+  <nav
+    id="nav"
+    class="mx-auto flex max-w-5xl items-baseline justify-between gap-6 px-4 py-4 sm:px-8"
+  >
+    <a href={localizePath("/", locale)} class="font-serif text-xl no-underline!"
+      >Daniel Gea</a
+    >
+
+    <div class="flex items-baseline gap-6 sm:gap-12">
+      {
+        alternates && (
+          <div class="relative">
+            <button
+              id="lang-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label={`${ui.nav.language}: ${LOCALE_NAMES[locale]}`}
+              class="meta decoration-clay cursor-pointer underline-offset-4 hover:underline aria-expanded:underline"
+            >
+              {locale.toUpperCase()}
+            </button>
+
+            <ul
+              id="lang-menu"
+              hidden
+              class="bg-light border-dark/15 absolute top-full right-0 mt-3 w-max border py-1 sm:right-auto sm:left-0"
+            >
+              {otherLocales.map((l) => (
+                <li>
+                  <a
+                    href={alternates[l]}
+                    hreflang={l}
+                    lang={l}
+                    class="group flex items-baseline gap-3 px-4 py-2 no-underline!"
+                  >
+                    <span class="meta w-5 opacity-50">{l.toUpperCase()}</span>
+                    <span class="hover-u">{LOCALE_NAMES[l]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
 
       <button
         id="menu-toggle"
         type="button"
         aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Toggle menu"
-        class="text-dark flex w-8 shrink-0 cursor-pointer items-center justify-center"
+        aria-controls="nav-menu"
+        data-label-open={ui.nav.menu}
+        data-label-close={ui.nav.close}
+        class="meta cursor-pointer sm:hidden"
       >
-        <Menu id="icon-open" className="size-5" />
-
-        <X id="icon-close" className="hidden size-5" />
+        {ui.nav.menu}
       </button>
-    </div>
 
-    <!-- mobile menu -->
-    <ul id="mobile-menu" class="mobile-menu flex-col gap-2 sm:hidden">
-      {
-        menu.map((item) => {
-          const isActive = isActivePath(item.path);
-
-          if (item.id === "portfolio") return;
-
-          return (
+      <ul
+        id="nav-menu"
+        class="nav-menu absolute inset-x-0 top-full flex-col gap-3 px-4 pb-5 sm:static sm:flex sm:flex-row sm:gap-8 sm:p-0"
+      >
+        {
+          menu.map((item) => (
             <li>
               <a
-                href={item.path}
-                class={clsx(
-                  "block w-fit rounded-full px-3 py-1.5 text-base font-medium whitespace-nowrap",
-                  isActive
-                    ? "bg-clay text-light"
-                    : "text-dark active:bg-clay active:text-light no-underline!",
-                )}
+                href={localizePath(item.path, locale)}
+                aria-current={isActivePath(item.path) ? "page" : undefined}
+                class={clsx("text-base", isActivePath(item.path) && "underline")}
               >
                 {item.label}
               </a>
             </li>
-          );
-        })
-      }
-    </ul>
+          ))
+        }
+      </ul>
 
-    <!-- desktop menu-->
-    <ul
-      id="desktop-menu"
-      class="relative hidden gap-1 overflow-x-auto sm:flex sm:gap-2"
-    >
-      {
-        menu.map((item) => {
-          const isActive = isActivePath(item.path);
-
-          return (
-            <li class={clsx("text-dark relative", isActive ? "active" : "")}>
-              <a
-                href={item.path}
-                class="relative z-10 block px-2.5 py-1.5 text-sm font-medium whitespace-nowrap sm:px-4 sm:py-2 sm:text-base sm:no-underline!"
-              >
-                {item.label}
-              </a>
-              {isActive && (
-                <span
-                  id="initial-active"
-                  class="bg-clay absolute top-1/2 right-0 left-0 h-8 -translate-y-1/2 rounded-full sm:h-10 sm:min-w-16"
-                />
-              )}
-            </li>
-          );
-        })
-      }
-
-      <span
-        class="hover-pill bg-clay pointer-events-none absolute rounded-full"
-      >
-      </span>
-    </ul>
+    </div>
   </nav>
 </header>
 
 <style>
-  .hover-pill {
-    opacity: 0;
-    left: 0;
-    transform: translateX(var(--x, 0px));
-    width: var(--w, 4rem);
-    filter: contrast(var(--contrast, 100%));
-    height: 100%;
-    transition:
-      transform 300ms cubic-bezier(0.65, 0, 0.35, 1),
-      width 300ms cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  #desktop-menu li {
-    color: var(--color-dark);
-    transition: color 150ms cubic-bezier(0.65, 0, 0.35, 1) 100ms;
-
-    &.active {
-      color: var(--color-light);
+  @media (max-width: 639px) {
+    .nav-menu {
+      display: none;
+      background: var(--color-light);
+      border-bottom: 1px solid
+        color-mix(in srgb, var(--color-dark) 15%, transparent);
     }
-
-    &.pill-on {
-      color: var(--color-light);
-    }
-  }
-
-  #desktop-menu:hover > li.active:not(.pill-on),
-  #desktop-menu.is-navigating > li.active:not(.pill-on) {
-    color: var(--color-dark);
-    transition: color 150ms cubic-bezier(0.65, 0, 0.35, 1) 0ms;
-  }
-
-  .mobile-menu {
-    box-sizing: border-box;
-    overflow: hidden;
-    max-height: 0px;
-    transition:
-      max-height 300ms cubic-bezier(0.65, 0, 0.35, 1),
-      padding 200ms cubic-bezier(0.65, 0, 0.35, 1);
-
-    &.open {
+    .nav-menu.open {
       display: flex;
-      max-height: 250px;
-      padding: 4px 0 6px;
-    }
-  }
-
-  #nav-header {
-    transition: border-radius 300ms cubic-bezier(0.65, 0, 0.35, 1) 200ms;
-
-    &.open {
-      border-radius: 16px;
-      transition: border-radius 0ms cubic-bezier(0.65, 0, 0.35, 1) 0ms;
     }
   }
 </style>
 
 <script>
-  let currentMatchCleanUp: (() => void) | null = null;
-
-  function initNavHover() {
-    const desktopMenu = document.getElementById("desktop-menu");
-    const hoverPill = desktopMenu?.querySelector(".hover-pill") as HTMLElement;
-    const lis = desktopMenu?.querySelectorAll("li");
-    const activeLi = desktopMenu?.querySelector(".active");
-    let isNavigating = false;
-
-    function getNavMeasures() {
-      const activeLiRect = activeLi?.getBoundingClientRect();
-      const ulRect = desktopMenu?.getBoundingClientRect();
-
-      return { activeLiRect, ulRect };
-    }
-
-    if (hoverPill) hoverPill.style.transition = "none";
-
-    defaultPropertiesActive();
-
-    requestAnimationFrame(() => {
-      if (hoverPill) {
-        hoverPill.style.opacity = "1";
-        hoverPill.style.transition = "";
-      }
-    });
-
-    function moveTo(event: Event) {
-      if (isNavigating) return;
-
-      const { ulRect } = getNavMeasures();
-
-      const li = event.currentTarget as HTMLLIElement;
-
-      if (!ulRect || !li || !hoverPill) return;
-
-      const liRect = li.getBoundingClientRect();
-
-      const x = liRect.left - ulRect.left;
-      const w = liRect.width;
-
-      hoverPill.style.setProperty("--x", `${x}px`);
-      hoverPill.style.setProperty("--w", `${w}px`);
-      hoverPill.style.setProperty("--contrast", `110%`);
-
-      lis?.forEach((li) => li.classList.remove("pill-on"));
-      li.classList.add("pill-on");
-    }
-
-    function stickTo() {
-      isNavigating = true;
-      desktopMenu?.classList.add("is-navigating");
-    }
-
-    function defaultPropertiesActive() {
-      if (isNavigating) return;
-
-      const { activeLiRect, ulRect } = getNavMeasures();
-
-      if (!activeLiRect || !ulRect || !hoverPill) return;
-
-      const x = activeLiRect.left - ulRect.left;
-      const w = activeLiRect.width;
-
-      hoverPill.style.setProperty("--x", `${x}px`);
-      hoverPill.style.setProperty("--w", `${w}px`);
-      hoverPill.style.setProperty("--opacity", "0");
-      hoverPill.style.setProperty("--contrast", "100%");
-
-      lis?.forEach((li) => li.classList.remove("pill-on"));
-
-      // remove initial span with active background
-      const span = activeLi?.querySelector("span");
-      if (span) {
-        span.style.display = "none";
-      }
-    }
-
-    lis?.forEach((li: HTMLLIElement) => {
-      li.addEventListener("mouseenter", moveTo);
-      li.addEventListener("click", stickTo);
-    });
-
-    desktopMenu?.addEventListener("mouseleave", defaultPropertiesActive);
-
-    const match = window.matchMedia("(min-width: 640px)");
-
-    match.addEventListener("change", defaultPropertiesActive);
-    currentMatchCleanUp = () =>
-      match.removeEventListener("change", defaultPropertiesActive);
-  }
-
-  function initMobileToggle() {
-    const header = document.getElementById("nav-header");
-    const menu = document.getElementById("mobile-menu");
+  function setMenuOpen(open: boolean) {
+    const menu = document.getElementById("nav-menu");
     const toggle = document.getElementById("menu-toggle");
-    const iconOpen = document.getElementById("icon-open");
-    const iconClose = document.getElementById("icon-close");
-
-    if (!header || !menu || !toggle || !iconOpen || !iconClose) return;
-
-    function close() {
-      menu?.classList.remove("open");
-      header?.classList.remove("open");
-      header?.classList.add("rounded-full");
-      toggle?.setAttribute("aria-expanded", "false");
-      iconOpen?.classList.remove("hidden");
-      iconClose?.classList.add("hidden");
-    }
-
-    function open() {
-      menu?.classList.add("open");
-      header?.classList.remove("rounded-full");
-      header?.classList.add("open");
-      toggle?.setAttribute("aria-expanded", "true");
-      iconOpen?.classList.add("hidden");
-      iconClose?.classList.remove("hidden");
-    }
-
-    toggle.addEventListener("click", () => {
-      const isOpen = menu.classList.contains("open");
-      isOpen ? close() : open();
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!header.contains(event.target as Node)) close();
-    });
+    if (!menu || !toggle) return;
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent =
+      (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? "";
   }
 
-  document.addEventListener("astro:page-load", initMobileToggle);
-  document.addEventListener("astro:page-load", initNavHover);
+  function setLangOpen(open: boolean) {
+    const menu = document.getElementById("lang-menu");
+    const toggle = document.getElementById("lang-toggle");
+    if (!menu || !toggle) return;
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  // Delegated once: the header is replaced on every view transition.
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+
+    if (target.closest("#menu-toggle")) {
+      setLangOpen(false);
+      const menu = document.getElementById("nav-menu");
+      setMenuOpen(!menu?.classList.contains("open"));
+      return;
+    }
+
+    if (target.closest("#lang-toggle")) {
+      setMenuOpen(false);
+      setLangOpen(document.getElementById("lang-menu")?.hidden === true);
+      return;
+    }
+
+    if (!target.closest("#nav-header")) setMenuOpen(false);
+    if (!target.closest("#lang-menu")) setLangOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const langOpen = document.getElementById("lang-menu")?.hidden === false;
+    setLangOpen(false);
+    setMenuOpen(false);
+    if (langOpen) document.getElementById("lang-toggle")?.focus();
+  });
 </script>

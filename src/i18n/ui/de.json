@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "siteTitle": "Portfolio",
+    "homeTitle": "Daniel Gea · Software Engineer (Frontend, Barrierefreiheit, UX)",
+    "description": "Software Engineer in Wien. Ich entwickle barrierefreie, nutzerzentrierte Webprodukte mit React, Next.js und TypeScript. Hintergrund in UX und HCI."
+  },
+  "nav": {
+    "menu": "Menü",
+    "close": "Schließen",
+    "projects": "Projekte",
+    "photography": "Fotografie",
+    "publications": "Publikationen",
+    "about": "Über mich",
+    "language": "Sprache"
+  },
+  "categories": {
+    "ux": "UX/UI",
+    "frontend": "Frontend",
+    "creative-coding": "Creative Coding",
+    "publication": "Publikation"
+  },
+  "filters": {
+    "label": "Filtern",
+    "all": "Alle",
+    "publications": "Publikationen"
+  },
+  "home": {
+    "keywords": [
+      "Software Engineer",
+      "Frontend & Produkt",
+      "Barrierefreiheit",
+      "UX"
+    ],
+    "facts": [
+      [
+        "Beruf",
+        "Frontend-Entwickler bei abss interactive, Wien"
+      ],
+      [
+        "Ausbildung",
+        "MSc Human-Computer Interaction, Porto · BSc Informationswissenschaft, Granada"
+      ],
+      [
+        "Interessen",
+        "Backend-Entwicklung, Sonifikationsforschung, Creative Coding, analoge Fotografie"
+      ]
+    ],
+    "languagesLabel": "Sprachen",
+    "projectsHeading": "Projekte"
+  },
+  "projects": {
+    "title": "Projekte",
+    "back": "Zurück zu den Projekten",
+    "technologies": "Technologien",
+    "links": "Links",
+    "gallery": "Galerie",
+    "warning": "Warnung",
+    "flashingLights": "Flackernde Lichter",
+    "scroll": "scrollen"
+  },
+  "publications": {
+    "title": "Publikationen",
+    "back": "Zurück zu den Publikationen",
+    "publishedBy": "Veröffentlicht von"
+  },
+  "photography": {
+    "title": "Fotografie",
+    "back": "Zurück zur Fotografie"
+  },
+  "about": {
+    "title": "Über mich",
+    "greeting": "Hola",
+    "intro": "Ich bin Daniel",
+    "profileAlt": "Profilbild von Daniel",
+    "basedIn": "Wohnort",
+    "location": "Wien, Österreich",
+    "presentation": "Ich komme aus Granada im Süden Spaniens, wo ich mein Studium der Informationswissenschaft begonnen habe. Nach dem Bachelor bin ich nach Portugal gezogen, um in Porto, einer wunderschönen und regnerischen Stadt, einen Master in Human-Computer Interaction (HCI) zu machen. Dort habe ich zwei Jahre verbracht. Nach dem Studium bin ich nach Wien gezogen, um meine Karriere als Softwareentwickler zu starten.",
+    "languages": [
+      "Englisch",
+      "Deutsch",
+      "Spanisch",
+      "Portugiesisch"
+    ],
+    "experience": "Berufserfahrung",
+    "role": "Frontend-Entwickler",
+    "period": "April 2025 – heute",
+    "roleSummary": "Schwerpunkt auf Entwicklung und Wartung von Webanwendungen mit Next.js, in Zusammenarbeit mit Backend- und Designteams.",
+    "highlights": [
+      "Entwicklung einer Medienbibliothek mit Drag-and-drop, über inertia/react in ein maßgeschneidertes CMS eingebunden, damit auch Kunden ohne technisches Vorwissen sie nutzen können.",
+      "Aufbau einer wiederverwendbaren React-Komponentenbibliothek, veröffentlicht als privates npm-Paket und in mehreren Projekten eingesetzt.",
+      "Konzeption einer Headless-Frontend-Architektur auf Basis eines Laravel-Backends, mit dynamischem Routing und Mehrsprachigkeit über next-intl.",
+      "Umsetzung von URL-basierten Filtern und Paginierung für Suchoberflächen, sodass der Filterzustand beim Neuladen, beim Teilen von Links und bei der Browsernavigation erhalten bleibt.",
+      "Integration von Authentifizierungsabläufen über eine REST-API.",
+      "Einführung von Tests mit Vitest für zentrale Hilfsfunktionen, wodurch Regressionen bei Refactorings zurückgingen.",
+      "Gestaltung von Komponenten und Abläufen mit Fokus auf Barrierefreiheit: Semantik, Farbkontrast, Tastaturnavigation, ARIA-Attribute und Screenreader-Kompatibilität."
+    ],
+    "stack": "Stack",
+    "education": "Ausbildung",
+    "studies": [
+      {
+        "degree": "Master",
+        "name": "Human-Computer Interaction",
+        "school": "Fakultät für Ingenieurwissenschaften der Universität Porto, Portugal",
+        "highlights": [
+          "UX/UI-Design",
+          "Frontend-Entwicklung",
+          "Interaktive Installationen",
+          "Creative Coding",
+          "Spieleentwicklung"
+        ]
+      },
+      {
+        "degree": "Bachelor",
+        "name": "Informationswissenschaft (Schwerpunkt Web)",
+        "school": "Universität Granada, Spanien",
+        "highlights": [
+          "Datenbanken",
+          "CMS",
+          "Informationsarchitektur",
+          "Webarchitektur"
+        ]
+      }
+    ],
+    "downloadResume": "Lebenslauf herunterladen",
+    "originHeading": "Wie alles begann",
+    "origin": [
+      {
+        "title": "Webentwicklung",
+        "description": "Die Webentwicklung wurde fast zufällig zu meiner großen Leidenschaft. Als Jugendlicher habe ich mich sehr für <a href=\"/photography\" class=\"link-u font-medium\">Fotografie</a> interessiert und wollte neue Wege finden, meine Arbeiten auch jenseits von Ausstellungen zu zeigen. Diese Neugier hat mich dazu gebracht, Websites als kreatives Medium zu entdecken. Was mit ein paar HTML-Grundlagen begann, wurde schnell zur Faszination dafür, digitale Erlebnisse zu bauen, die Kreativität, Problemlösung und Technologie verbinden."
+      },
+      {
+        "title": "UX/UI-Design",
+        "description": "Mein Interesse an UX/UI-Design ist ganz natürlich über die Webentwicklung entstanden. Je mehr Websites ich gebaut habe, desto neugieriger wurde ich darauf, wie Menschen mit digitalen Produkten umgehen und was ein Erlebnis intuitiv und angenehm macht. Durch User Research, Usability-Tests und Designmethoden habe ich verstanden, dass gute Produkte rund um Menschen entstehen – nicht nur rund um Technologie."
+      },
+      {
+        "title": "Creative Coding, Sound und Installationen",
+        "description": "Während meines Masters in Multimedia an der Universität Porto konnte ich Technologie jenseits des Browsers erkunden. Mit interaktiven Installationen, generativer Musik, reaktiven Visuals, Arduino-Projekten und digitalem Storytelling habe ich neue Wege entdeckt, Kreativität, Kunst und Technologie zu verbinden. Diese Erfahrungen prägen bis heute, wie ich an Experimente und Innovation herangehe."
+      },
+      {
+        "title": "Warum Wien",
+        "description": "Ich habe mir schon immer vorgestellt, im Ausland zu leben. Mich an neue Umgebungen anzupassen, Menschen aus anderen Kulturen kennenzulernen und neue Sprachen zu lernen, hat mich immer begeistert – auch wenn mir Sprachen nicht gerade zufliegen. Wien kam zum ersten Mal über die <a href=\"https://www.uxcon.io/\" target=\"_blank\" class=\"link-u font-medium\">uxcon Vienna</a> in mein Leben, doch was als berufliche Gelegenheit begann, wurde bald zu mehr. Ich habe eine Stadt gefunden, die ständig zu Wachstum, Neugier und neuen Perspektiven anregt – der perfekte Ort, um meinen persönlichen und beruflichen Weg fortzusetzen."
+      }
+    ],
+    "contactHeading": "Kontakt"
+  },
+  "form": {
+    "name": "Vorname",
+    "surname": "Nachname",
+    "company": "Unternehmen",
+    "email": "E-Mail",
+    "message": "Nachricht",
+    "send": "Senden",
+    "success": "E-Mail gesendet! Danke für Ihre Nachricht.",
+    "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt an dngeap@gmail.com."
+  },
+  "email": {
+    "copy": "E-Mail kopieren",
+    "copied": "Kopiert",
+    "copiedAnnouncement": "E-Mail-Adresse in die Zwischenablage kopiert"
+  },
+  "footer": {
+    "colophonBefore": "Gestaltet in Figma und gebaut mit Astro, TypeScript, React und Tailwind CSS. Der Code ist auf",
+    "colophonAfter": " verfügbar.",
+    "links": "Links",
+    "sitemap": "Sitemap",
+    "contact": "Kontakt",
+    "resume": "Lebenslauf",
+    "portfolio": "Portfolio",
+    "stack": "Stack"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Seite existiert nicht oder wurde verschoben.",
+    "back": "Zurück zur Startseite"
+  }
+}

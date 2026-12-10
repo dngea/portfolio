@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { Image } from "astro:assets";
+import BackLink from "@/components/atoms/BackLink.astro";
+import {
+  getUI,
+  localeFromParam,
+  localeParam,
+  localizePath,
+  LOCALES,
+} from "@/i18n";
+import { getLocalizedEntry } from "@/i18n/content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const publications = await getCollection("publications");
+  return LOCALES.flatMap((locale) =>
+    publications.map((p) => ({
+      params: { lang: localeParam(locale), slug: p.id },
+    })),
+  );
+}
+
+const locale = localeFromParam(Astro.params.lang)!;
+const ui = getUI(locale);
+
+const publication = await getLocalizedEntry(
+  "publications",
+  Astro.params.slug!,
+  locale,
+);
+if (!publication) return Astro.rewrite("/404");
+
+const { Content } = await render(publication.source);
+---
+
+<Layout title={publication.data.title} image={publication.data.img}>
+  <MainLayout>
+    <div class="mx-auto space-y-12">
+      <BackLink label={ui.publications.back} href={localizePath("/publications", locale)} />
+
+      <figure class="mb-12 aspect-video w-full overflow-hidden rounded-2xl">
+        <Image
+          src={publication.data.img}
+          alt={publication.data.title}
+          width={1200}
+          height={675}
+          class="h-full w-full object-cover"
+        />
+      </figure>
+
+      <div>
+        <time class="text-xs tracking-widest uppercase opacity-50">
+          {publication.data.date.getFullYear()}
+        </time>
+        <h1 class="mt-2 mb-2 text-4xl font-medium">{publication.data.title}</h1>
+        <p class="mb-1 text-base">
+          {ui.publications.publishedBy} <a
+            href={publication.data.link}
+            class="link-u"
+            target="_blank">{publication.data.publisher}</a
+          >
+        </p>
+        <p class="mb-10 italic opacity-70">{publication.data.keywords}</p>
+
+        <div class="prose prose-neutral max-w-none space-y-6 border-t pt-8">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </MainLayout>
+</Layout>
+

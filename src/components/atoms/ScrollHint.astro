@@ -1,7 +1,7 @@
 ---
 import clsx from "clsx";
 
-const { className } = Astro.props;
+const { className, label = "scroll" } = Astro.props;
 ---
 
 <div
@@ -11,5 +11,5 @@ const { className } = Astro.props;
   )}
 >
   <div class="from-dark/70 h-9 w-px bg-gradient-to-b to-transparent"></div>
-  <span class="text-[10px] tracking-widest uppercase opacity-70">scroll</span>
+  <span class="text-[10px] tracking-widest uppercase opacity-70">{label}</span>
 </div>

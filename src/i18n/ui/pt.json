@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "siteTitle": "Portfólio",
+    "homeTitle": "Daniel Gea · Software Engineer (Frontend, Acessibilidade, UX)",
+    "description": "Software engineer em Viena. Crio produtos web acessíveis e centrados nas pessoas com React, Next.js e TypeScript. Formação em UX e HCI."
+  },
+  "nav": {
+    "menu": "Menu",
+    "close": "Fechar",
+    "projects": "Projetos",
+    "photography": "Fotografia",
+    "publications": "Publicações",
+    "about": "Sobre mim",
+    "language": "Idioma"
+  },
+  "categories": {
+    "ux": "UX/UI",
+    "frontend": "frontend",
+    "creative-coding": "creative coding",
+    "publication": "publicação"
+  },
+  "filters": {
+    "label": "Filtrar",
+    "all": "Todos",
+    "publications": "publicações"
+  },
+  "home": {
+    "keywords": [
+      "Software engineer",
+      "Frontend e produto",
+      "Acessibilidade",
+      "UX"
+    ],
+    "facts": [
+      [
+        "Trabalho",
+        "Programador frontend na abss interactive, Viena"
+      ],
+      [
+        "Formação",
+        "Mestrado em Human-Computer Interaction, Porto · Licenciatura em Ciência da Informação, Granada"
+      ],
+      [
+        "Interesses",
+        "Desenvolvimento backend, investigação em sonificação, creative coding, fotografia analógica"
+      ]
+    ],
+    "languagesLabel": "Idiomas",
+    "projectsHeading": "Projetos"
+  },
+  "projects": {
+    "title": "Projetos",
+    "back": "Voltar aos projetos",
+    "technologies": "Tecnologias",
+    "links": "Links",
+    "gallery": "Galeria",
+    "warning": "Aviso",
+    "flashingLights": "Luzes intermitentes",
+    "scroll": "deslizar"
+  },
+  "publications": {
+    "title": "Publicações",
+    "back": "Voltar às publicações",
+    "publishedBy": "Publicado por"
+  },
+  "photography": {
+    "title": "Fotografia",
+    "back": "Voltar à fotografia"
+  },
+  "about": {
+    "title": "Sobre mim",
+    "greeting": "Hola",
+    "intro": "Sou o Daniel",
+    "profileAlt": "Fotografia de perfil do Daniel",
+    "basedIn": "Baseado em",
+    "location": "Viena, Áustria",
+    "presentation": "Sou natural de Granada, no sul de Espanha, onde comecei os meus estudos em Ciência da Informação. Depois da licenciatura, mudei-me para Portugal para fazer um mestrado em Human-Computer Interaction (HCI) na bonita e chuvosa cidade do Porto, onde passei dois anos. Terminados os estudos, mudei-me para Viena, na Áustria, para dar início à minha carreira como programador de software.",
+    "languages": [
+      "Inglês",
+      "Alemão",
+      "Espanhol",
+      "Português"
+    ],
+    "experience": "Experiência",
+    "role": "Programador Frontend",
+    "period": "abril de 2025 – presente",
+    "roleSummary": "Foco no desenvolvimento e manutenção de aplicações web com Next.js, em colaboração com as equipas de backend e design.",
+    "highlights": [
+      "Desenvolvi uma biblioteca de media com arrastar e largar, integrada com inertia/react num CMS à medida, pensada para clientes sem perfil técnico.",
+      "Criei uma biblioteca de componentes React reutilizáveis, distribuída como módulo npm privado e utilizada em vários projetos.",
+      "Concebi uma arquitetura frontend headless sobre um backend Laravel, com routing dinâmico e suporte multilíngue através de next-intl.",
+      "Implementei filtros e paginação baseados no URL para interfaces de pesquisa, garantindo que o estado dos filtros se mantém ao recarregar a página, ao partilhar links e ao navegar no browser.",
+      "Integrei fluxos de autenticação através de uma API REST.",
+      "Acrescentei testes com Vitest às utilidades principais, reduzindo regressões durante refatorações.",
+      "Desenhei componentes e fluxos com a acessibilidade como prioridade: semântica, contraste de cor, navegação por teclado, atributos ARIA e compatibilidade com leitores de ecrã."
+    ],
+    "stack": "Stack",
+    "education": "Formação",
+    "studies": [
+      {
+        "degree": "Mestrado",
+        "name": "Human-Computer Interaction",
+        "school": "Faculdade de Engenharia da Universidade do Porto, Portugal",
+        "highlights": [
+          "Design UX/UI",
+          "Desenvolvimento frontend",
+          "Instalações interativas",
+          "Creative coding",
+          "Desenvolvimento de jogos"
+        ]
+      },
+      {
+        "degree": "Licenciatura",
+        "name": "Ciência da Informação (especialização em Web)",
+        "school": "Universidade de Granada, Espanha",
+        "highlights": [
+          "Bases de dados",
+          "CMS",
+          "Arquitetura da informação",
+          "Arquitetura web"
+        ]
+      }
+    ],
+    "downloadResume": "Descarregar CV",
+    "originHeading": "Como tudo começou",
+    "origin": [
+      {
+        "title": "Desenvolvimento web",
+        "description": "O desenvolvimento web tornou-se a minha grande paixão quase por acaso. Na adolescência, interessava-me muito por <a href=\"/photography\" class=\"link-u font-medium\">fotografia</a> e queria encontrar novas formas de partilhar o meu trabalho para além das exposições. Essa curiosidade levou-me a explorar os sites como meio criativo. O que começou com noções básicas de HTML depressa se transformou num fascínio por criar experiências digitais que juntam criatividade, resolução de problemas e tecnologia."
+      },
+      {
+        "title": "Design UX/UI",
+        "description": "O meu interesse pelo design UX/UI surgiu naturalmente através do desenvolvimento web. À medida que fazia sites, fui ficando cada vez mais curioso sobre a forma como as pessoas interagem com produtos digitais e sobre o que torna uma experiência intuitiva e agradável. Aprender sobre investigação com utilizadores, testes de usabilidade e metodologias de design ajudou-me a perceber que os bons produtos são construídos à volta das pessoas, e não apenas da tecnologia."
+      },
+      {
+        "title": "Creative coding, som e instalações",
+        "description": "Durante o meu mestrado em Multimédia na Universidade do Porto, tive a oportunidade de explorar a tecnologia para além do browser. Através de instalações interativas, música generativa, visuais reativos, projetos com Arduino e storytelling digital, descobri novas formas de ligar criatividade, arte e tecnologia. Estas experiências continuam a influenciar a forma como encaro hoje a experimentação e a inovação."
+      },
+      {
+        "title": "Porquê Viena",
+        "description": "Sempre me imaginei a viver no estrangeiro. O desafio de me adaptar a novos ambientes, conhecer pessoas de outras culturas e aprender novas línguas sempre me entusiasmou, mesmo que as línguas não me sejam naturais. Viena entrou na minha vida pela primeira vez através da <a href=\"https://www.uxcon.io/\" target=\"_blank\" class=\"link-u font-medium\">uxcon Vienna</a>, mas o que começou como uma oportunidade profissional depressa se tornou algo mais. Encontrei uma cidade que incentiva constantemente o crescimento, a curiosidade e novas perspetivas — o sítio perfeito para continuar o meu percurso pessoal e profissional."
+      }
+    ],
+    "contactHeading": "Contacto"
+  },
+  "form": {
+    "name": "Nome",
+    "surname": "Apelido",
+    "company": "Empresa",
+    "email": "Email",
+    "message": "Mensagem",
+    "send": "Enviar",
+    "success": "Email enviado! Obrigado pelo contacto.",
+    "error": "Algo correu mal. Tente novamente ou escreva-me diretamente para dngeap@gmail.com."
+  },
+  "email": {
+    "copy": "Copiar email",
+    "copied": "Copiado",
+    "copiedAnnouncement": "Email copiado para a área de transferência"
+  },
+  "footer": {
+    "colophonBefore": "Desenhado no Figma e construído com Astro, TypeScript, React e Tailwind CSS. O código está disponível em",
+    "colophonAfter": ".",
+    "links": "Links",
+    "sitemap": "Mapa do site",
+    "contact": "Contacto",
+    "resume": "CV",
+    "portfolio": "Portfólio",
+    "stack": "Stack"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "Esta página não existe ou foi movida.",
+    "back": "Voltar à página inicial"
+  }
+}

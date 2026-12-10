@@ -1,0 +1,54 @@
+---
+/**
+ * Shared filter for lists. Pressing a button hides every
+ * [data-filter-type] element on the page whose value doesn't match.
+ * The first filter is pressed by default and should be "all".
+ */
+interface Props {
+  filters: { id: string; label: string; count: number }[];
+  label?: string;
+}
+
+const { filters, label = "Filter" } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-x-5 gap-y-2" role="list" aria-label={label}>
+  {
+    filters.map((f, i) => (
+      <li>
+        <button
+          type="button"
+          data-filter={f.id}
+          aria-pressed={i === 0 ? "true" : "false"}
+          class="meta decoration-clay cursor-pointer underline-offset-4 opacity-50 transition-opacity hover:underline hover:opacity-100 aria-pressed:underline aria-pressed:opacity-100"
+        >
+          {f.label} <sup>{f.count}</sup>
+        </button>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  function initFilterBar() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      "button[data-filter]",
+    );
+    const items = document.querySelectorAll<HTMLElement>("[data-filter-type]");
+
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === button)),
+        );
+        items.forEach((item) => {
+          item.hidden =
+            filter !== "all" && item.dataset.filterType !== filter;
+        });
+      }),
+    );
+  }
+
+  document.addEventListener("astro:page-load", initFilterBar);
+</script>

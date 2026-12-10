@@ -1,64 +1,63 @@
 ---
-import { Badge } from "@/components/ui/badge";
 import { Image } from "astro:assets";
-import { formatMonthYear } from "@/utils/helper";
 import type { CollectionEntry } from "astro:content";
-import { CATEGORIES } from "@/pages/projects.astro";
 import clsx from "clsx";
+import { getLocale, getUI } from "@/i18n";
 
 interface Props {
   data: CollectionEntry<"projects">;
-  className?: string
+  className?: string;
 }
 
 const { data, className } = Astro.props;
 
 const item = data.data;
 
-const category = Object.values(CATEGORIES).find((category) => {
-  if (category.id === item.collection) {
-    return true;
-  }
-})?.label;
+const ui = getUI(getLocale(Astro.url));
+const category = ui.categories[item.collection as keyof typeof ui.categories];
 ---
 
-<article class={clsx("flex flex-col items-stretch gap-8 group rounded-2xl transition duration-500 sm:flex-row", className)}>
-  <div class="w-full sm:max-w-100">
-    <figure
-      class="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-xl"
-    >
-      <Image
-        src={item.img}
-        alt=""
-        class="h-full w-full object-cover group-hover:scale-105 transition duration-250 ease-in-out"
-        width={850}
-        height={850}
-        aria-hidden="true"
-      />
-    </figure>
-  </div>
-  <div class="flex w-full flex-col justify-end space-y-4 p-1 sm:max-w-160">
-    <div>
-      <div class="flex items-center gap-2 text-sm">
-        <time datetime={item.date.toISOString()}
-          >{formatMonthYear(item.date, true)}</time
-        >
-        {category && (
-          <span aria-hidden="true">·</span>
-          <span class="capitalize">{category}</span>
-        )}
-      </div>
-      <h3 class="py-1 text-2xl font-medium md:text-3xl">{item.title}</h3>
-    </div>
-    <p class="text-balance">
-      {item.description}
-    </p>
-    <div class="flex flex-wrap gap-2">
+<article
+  class={clsx(
+    "group grid grid-cols-[6rem_1fr] gap-x-5 gap-y-4 border-t border-current/20 py-6 sm:grid-cols-[4rem_14rem_1fr] sm:gap-x-8 sm:py-8",
+    className,
+  )}
+>
+  <time
+    datetime={item.date.toISOString()}
+    class="meta row-start-1 pt-1 opacity-60 max-sm:col-start-2"
+  >
+    {item.date.getFullYear()}
+    {category && <span class="sm:hidden"> · {category}</span>}
+  </time>
+
+  <figure
+    class="aspect-4/3 w-full overflow-hidden max-sm:col-start-1 max-sm:row-span-3 max-sm:row-start-1"
+  >
+    <Image
+      src={item.img}
+      alt=""
+      class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+      width={600}
+      height={450}
+      aria-hidden="true"
+    />
+  </figure>
+
+  <div class="space-y-3 max-sm:col-start-2">
+    <div class="flex items-baseline justify-between gap-4">
+      <h3
+        class="hover-u text-2xl md:text-3xl"
+      >
+        {item.title}
+      </h3>
       {
-        item.technologies.map((i: string) => (
-          <Badge variant="default">{i}</Badge>
-        ))
+        category && (
+          <span class="meta shrink-0 opacity-60 max-sm:hidden">{category}</span>
+        )
       }
     </div>
+    <p class="max-w-[60ch] text-pretty opacity-80">{item.description}</p>
+    <p class="meta opacity-60">{item.technologies.join(" · ")}</p>
   </div>
 </article>

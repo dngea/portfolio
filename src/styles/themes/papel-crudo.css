@@ -1,0 +1,33 @@
+/*
+ * Theme: "Papel Crudo"
+ * Ink on unbleached paper, with a single red accent used sparingly.
+ * Introduced on the `redesign-editorial` branch (Dec 2026).
+ *
+ * Palette
+ *   ink    #141414  near-black, page background in dark sections and body text on light
+ *   paper  #ecebe6  warm off-white, never pure white
+ *   accent #e0401f  vermilion; links on hover, selection, small highlights only
+ *
+ * Secondary tones are not extra colors: derive them from ink/paper with
+ * opacity (opacity-50 / opacity-60) or color-mix(), so the palette stays at three.
+ *
+ * Type
+ *   serif  Newsreader      headings (weight 400, tracking -0.015em)
+ *   sans   IBM Plex Sans   body
+ *   mono   IBM Plex Mono   metadata labels (.meta: uppercase, 0.75rem, 0.04em)
+ *
+ * To switch theme, import a different file from src/styles/themes/ in global.css.
+ */
+
+@theme {
+  --color-dark: #141414;
+  --color-light: #ecebe6;
+  --color-accent-ink: #e0401f;
+  /* legacy names kept so older classes resolve to the new palette */
+  --color-clay: var(--color-accent-ink);
+  --color-cream: var(--color-light);
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}

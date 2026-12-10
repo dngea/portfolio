@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "siteTitle": "Portfolio",
+    "homeTitle": "Daniel Gea · Software Engineer (Frontend, Accessibility, UX)",
+    "description": "Software engineer in Vienna building accessible, user-centred web products with React, Next.js and TypeScript. Background in UX and human-computer interaction."
+  },
+  "nav": {
+    "menu": "Menu",
+    "close": "Close",
+    "projects": "Projects",
+    "photography": "Photography",
+    "publications": "Publications",
+    "about": "About",
+    "language": "Language"
+  },
+  "categories": {
+    "ux": "UX/UI",
+    "frontend": "frontend",
+    "creative-coding": "creative coding",
+    "publication": "publication"
+  },
+  "filters": {
+    "label": "Filter",
+    "all": "All",
+    "publications": "publications"
+  },
+  "home": {
+    "keywords": [
+      "Software engineer",
+      "Frontend & product",
+      "Accessibility",
+      "UX"
+    ],
+    "facts": [
+      [
+        "Work",
+        "Frontend developer at abss interactive, Vienna"
+      ],
+      [
+        "Education",
+        "MSc Human-Computer Interaction, Porto · BSc Information Science, Granada"
+      ],
+      [
+        "Interests",
+        "Backend development, sonification research, creative coding, film photography"
+      ]
+    ],
+    "languagesLabel": "Languages",
+    "projectsHeading": "Projects"
+  },
+  "projects": {
+    "title": "Projects",
+    "back": "Back to projects",
+    "technologies": "Technologies",
+    "links": "Links",
+    "gallery": "Gallery",
+    "warning": "Warning",
+    "flashingLights": "Flashing lights",
+    "scroll": "scroll"
+  },
+  "publications": {
+    "title": "Publications",
+    "back": "Back to publications",
+    "publishedBy": "Published by"
+  },
+  "photography": {
+    "title": "Photography",
+    "back": "Back to photography"
+  },
+  "about": {
+    "title": "About",
+    "greeting": "Hola",
+    "intro": "I'm Daniel",
+    "profileAlt": "Profile picture of Daniel",
+    "basedIn": "Based in",
+    "location": "Vienna, Austria",
+    "presentation": "Originally from Granada, in southern Spain, where I began my studies in Information Science. After my bachelor's, I moved to Portugal to pursue a master's in Human-Computer Interaction (HCI) in the beautiful and rainy city of Porto, where I spent two years. Having completed my studies, I moved to Vienna, Austria, to kickstart my career as a software developer.",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "Portuguese"
+    ],
+    "experience": "Experience",
+    "role": "Frontend Developer",
+    "period": "April 2025 – Present",
+    "roleSummary": "Focus on building and maintaining web applications using Next.js in collaboration with backend and design teams.",
+    "highlights": [
+      "Developed a drag-and-drop media library, integrated into a custom CMS for non-technical client use, integrated using inertia/react.",
+      "Built a reusable React component library, packaged as a private npm module and consumed across multiple projects.",
+      "Designed a headless frontend architecture on top of a Laravel backend, with dynamic routing and multilanguage support using next-intl.",
+      "Built URL-driven filtering and pagination for search interfaces, ensuring filter state persists across page reloads, shared links, and browser navigation.",
+      "Integrated authentication flows using REST API.",
+      "Added testing with Vitest for core utilities, reducing regressions during refactors.",
+      "Designed components and flows with an accessibility-first approach, covering semantics, color contrast, keyboard navigation, ARIA attributes, and screen reader compatibility."
+    ],
+    "stack": "Stack",
+    "education": "Education",
+    "studies": [
+      {
+        "degree": "Master’s Degree",
+        "name": "Human-Computer Interaction",
+        "school": "Faculty of Engineering at University of Porto, Portugal",
+        "highlights": [
+          "UX/UI design",
+          "Frontend development",
+          "Interactive installations",
+          "Creative coding",
+          "Game development"
+        ]
+      },
+      {
+        "degree": "Bachelor’s Degree",
+        "name": "Information Sciences (Web Specialization)",
+        "school": "University of Granada, Spain",
+        "highlights": [
+          "Databases",
+          "CMS",
+          "Information architecture",
+          "Web architecture"
+        ]
+      }
+    ],
+    "downloadResume": "Download Resume",
+    "originHeading": "Where it started",
+    "origin": [
+      {
+        "title": "Web development",
+        "description": "Web development became my main passion almost by accident. As a teenager, I was deeply interested in <a href=\"/photography\" class=\"link-u font-medium\">photography</a> and wanted to find new ways to share my work beyond physical exhibitions. That curiosity led me to explore websites as a creative medium. What started with a basic understanding of HTML quickly grew into a fascination with building digital experiences, combining creativity, problem-solving, and technology."
+      },
+      {
+        "title": "UX/UI Design",
+        "description": "My interest in UX/UI design emerged naturally through web development. As I built websites, I became increasingly curious about how people interact with digital products and what makes an experience intuitive and enjoyable. Learning about user research, usability testing, and design methodologies helped me understand that successful products are built around people, not just technology."
+      },
+      {
+        "title": "Creative coding, sound and installations",
+        "description": "During my Master's in Multimedia at the University of Porto, I had the opportunity to explore technology beyond the browser. Through interactive installations, generative music, reactive visuals, Arduino projects, and digital storytelling, I discovered new ways of connecting creativity, art, and technology. These experiences continue to influence how I approach experimentation and innovation today."
+      },
+      {
+        "title": "Why Vienna",
+        "description": "I've always imagined myself living abroad. The challenge of adapting to new environments, meeting people from different cultures, and learning new languages has always excited me, even if languages don't come naturally to me. Vienna first entered my life through <a href=\"https://www.uxcon.io/\" target=\"_blank\" class=\"link-u font-medium\">uxcon Vienna</a>, but what started as a professional opportunity soon became something more. I found a city that constantly encourages growth, curiosity, and new perspectives, making it the perfect place to continue both my personal and professional journey."
+      }
+    ],
+    "contactHeading": "Get in touch"
+  },
+  "form": {
+    "name": "Name",
+    "surname": "Surname",
+    "company": "Company name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "success": "Email sent! Thanks for contacting.",
+    "error": "Something went wrong. Please try again, or reach out directly at dngeap@gmail.com."
+  },
+  "email": {
+    "copy": "Copy email",
+    "copied": "Copied",
+    "copiedAnnouncement": "Email copied to clipboard"
+  },
+  "footer": {
+    "colophonBefore": "Designed in Figma and built using Astro with TypeScript, React and Tailwind CSS. The code is available on",
+    "colophonAfter": ".",
+    "links": "Links",
+    "sitemap": "Sitemap",
+    "contact": "Contact",
+    "resume": "Resume",
+    "portfolio": "Portfolio",
+    "stack": "Stack"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or has moved.",
+    "back": "Back to the home page"
+  }
+}

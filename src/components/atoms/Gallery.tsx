@@ -39,7 +39,7 @@ export default function Gallery({
               key={index}
               className="bg-light flex basis-[90%] items-center justify-center sm:basis-full"
             >
-              <figure className="flex aspect-4/3 h-full w-full items-center justify-between overflow-hidden rounded-xl sm:aspect-video">
+              <figure className="flex aspect-4/3 h-full w-full items-center justify-between overflow-hidden sm:aspect-video">
                 <img
                   src={mobileImage}
                   alt="todo"
@@ -48,7 +48,7 @@ export default function Gallery({
                 <img
                   src={image}
                   alt="todo"
-                  className="hidden h-full w-full rounded-xl object-cover sm:block"
+                  className="hidden h-full w-full object-cover sm:block"
                 />
               </figure>
             </CarouselItem>
