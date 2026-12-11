@@ -13,6 +13,11 @@ import { RESUME_HREF, STUDIES } from "@/data/index";
 import Stack from "@/components/Stack.astro";
 import { getUI, localeFromParam, localizeHtml } from "@/i18n";
 
+import { localeStaticPaths } from "@/i18n";
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+
 const locale = localeFromParam(Astro.params.lang);
 if (!locale) return Astro.rewrite("/404");
 const ui = getUI(locale);

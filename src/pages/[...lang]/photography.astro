@@ -10,6 +10,11 @@ import {
 } from "@/i18n";
 import { getLocalizedCollection } from "@/i18n/content";
 
+import { localeStaticPaths } from "@/i18n";
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+
 const locale = localeFromParam(Astro.params.lang);
 if (!locale) return Astro.rewrite("/404");
 const ui = getUI(locale);

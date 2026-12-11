@@ -38,6 +38,11 @@ export function localeParam(locale: Locale): string | undefined {
   return locale === DEFAULT_LOCALE ? undefined : locale;
 }
 
+/** getStaticPaths for pages under [...lang] with no other params: one per locale. */
+export function localeStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { lang: localeParam(locale) } }));
+}
+
 export function getLocale(url: URL | string): Locale {
   const pathname = typeof url === "string" ? url : url.pathname;
   const segment = pathname.split("/")[1];
